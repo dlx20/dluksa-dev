@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
 import { useTheme } from "next-themes";
-import { type Accent, accentName, isAccent } from "./themes";
+import { type Accent, isAccent } from "./themes";
 
 // Current/selected accent stored in cache/local storage
 const STORAGE_KEY = "accent-color";
@@ -79,7 +79,7 @@ export const useActiveTheme = () => {
   return {
     theme: hydrated ? theme : undefined,
     setTheme: (next: string) => {
-      if (next != theme) wipe(() => setTheme(next));
+      if (next !== theme) wipe(() => setTheme(next));
     },
   };
 };

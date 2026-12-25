@@ -47,4 +47,4 @@ export const isAccent = (value: unknown): value is Accent =>
   (AccentColors as readonly string[]).includes(value);
 
 export const accentName = (color: Accent) =>
-  color.replace("--color", "").replaceAll("-", " ");
+  color.replace("--color-", "").replaceAll("-", " ");

@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
+  experimental: { turbopackFileSystemCacheForDev: false },
   poweredByHeader: false,
   // Read from disk at runtime, so ship them with the server functions
   outputFileTracingIncludes: {
@@ -24,6 +25,7 @@ const nextConfig: NextConfig = {
     ];
   },
   turbopack: {
+    
     rules: {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],

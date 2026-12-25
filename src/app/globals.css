@@ -231,52 +231,52 @@
     --fg-muted: 28 16% 34%;
   }
 
-
-
-
-
-  @theme inline {
-    --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
-    --font-pixel: var(--font-jersey), ui-monospace, monospace;
-  }
-
-  /* Color scheme */
-  @theme {
-
-    /* Surfaces */
-    --color-surface-base: hsl(var(--surface-base));
-    --color-surface-elevated: hsl(var(--surface-elevated));
-    --color-surface-hovered: hsl(var(--surface-hovered));
-    --color-surface-alt: color-mix(in srgb, #000 var(--shade-alt), hsl(var(--surface-base)));
-    --color-surface-deep: color-mix(in srgb, #000 var(--shade-deep), hsl(var(--surface-base)));
-    --color-fg-base: hsl(var(--fg-base));
-    --color-fg-muted: hsl(var(--fg-muted));
-
-
-    /* Brand */
-    --color-primary: hsl(var(--primary));
-    --color-accent: hsl(var(--accent));
-    --color-border: hsl(var(--border));
-
-
-    /* Info */
-    --color-success: hsl(var(--success));
-    --color-warning: hsl(var(--warning));
-    --color-danger: hsl(var(--danger));
-  }
-
-  /* Fonts and texts*/
-  @theme {
-    --text-smui: .8125rem;
-    --text-ui: .875rem;
-    --text-body: .9375rem;
-    --text-subheading: 1.125rem;
-    --text-heading: 3.5rem;
-
-    --tracking-default: 0;
-    --tracking-wide: 0.01em;
-  }
 }
+
+
+
+@theme inline {
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-pixel: var(--font-jersey), ui-monospace, monospace;
+}
+
+/* Color scheme */
+@theme {
+
+  /* Surfaces */
+  --color-surface-base: hsl(var(--surface-base));
+  --color-surface-elevated: hsl(var(--surface-elevated));
+  --color-surface-hovered: hsl(var(--surface-hovered));
+  --color-surface-alt: color-mix(in srgb, #000 var(--shade-alt), hsl(var(--surface-base)));
+  --color-surface-deep: color-mix(in srgb, #000 var(--shade-deep), hsl(var(--surface-base)));
+  --color-fg-base: hsl(var(--fg-base));
+  --color-fg-muted: hsl(var(--fg-muted));
+
+
+  /* Brand */
+  --color-primary: hsl(var(--primary));
+  --color-accent: hsl(var(--accent));
+  --color-border: hsl(var(--border));
+
+
+  /* Info */
+  --color-success: hsl(var(--success));
+  --color-warning: hsl(var(--warning));
+  --color-danger: hsl(var(--danger));
+}
+
+/* Fonts and texts*/
+@theme {
+  --text-smui: .8125rem;
+  --text-ui: .875rem;
+  --text-body: .9375rem;
+  --text-subheading: 1.125rem;
+  --text-heading: 3.5rem;
+
+  --tracking-default: 0;
+  --tracking-wide: 0.01em;
+}
+
 
 
 
