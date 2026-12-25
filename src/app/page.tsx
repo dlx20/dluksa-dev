@@ -1,3 +1,4 @@
+import Logo from "@/components/Logo";
 import ThemeSwitcher from "@/components/ThemeSwitcher";
 
 export default function Home() {
@@ -9,6 +10,7 @@ export default function Home() {
         <button className="btn-solid mt-6">A button</button>
       </div>
       <ThemeSwitcher />
+      <Logo />
     </main>
   );
 }
