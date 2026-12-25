@@ -1,26 +1,747 @@
+@layer theme, base, components, utilities;
+
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* ===========================================================================
+   Base — document defaults
+   =========================================================================== */
+@layer base {
 
-@media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* One header height, shared by the header and the hero */
+    --header-h: 3.25rem;
+    /* Contribution squares for GitHub graph, from an empty day to a busy one */
+    --heat-0: color-mix(in srgb, var(--color-fg-muted) 14%, var(--color-surface-base));
+    --heat-1: color-mix(in srgb, var(--color-accent) 34%, var(--color-surface-base));
+    --heat-2: color-mix(in srgb, var(--color-accent) 56%, var(--color-surface-base));
+    --heat-3: color-mix(in srgb, var(--color-accent) 78%, var(--color-surface-base));
+    --heat-4: var(--color-accent);
+    --edge: color-mix(in srgb, var(--color-fg-muted) 24%, transparent);
+  }
+
+  /* HTML base style */
+  html {
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+    @apply bg-surface-base;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  /* Pixel font */
+  h1,
+  h2 {
+    @apply font-pixel font-normal;
+    font-synthesis: none;
+  }
+
+  /* Normal text */
+  p {
+    @apply text-fg-base tracking-default;
+  }
+
+  /* Word wrapping */
+  h1,
+  h2,
+  h3,
+  p,
+  li {
+    overflow-wrap: break-word;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent/70;
+  }
+
+  /* media and animations */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+
+/* ===========================================================================
+   Theme — color schemes
+   ===========================================================================*/
+
+@layer theme {
+  :root {
+    --accent-coral-dark: #f07178;
+    --accent-sage-dark: #c3e88d;
+    --accent-amber-dark: #f6c177;
+    --accent-glacier-dark: #9ccfd8;
+    --accent-orchid-dark: #c792ea;
+    --accent-sky-dark: #60adec;
+    --accent-steel-dark: #abb2bf;
+
+    --accent-coral-light: #a83f45;
+    --accent-sage-light: #48702a;
+    --accent-amber-light: #84590f;
+    --accent-glacier-light: #28697a;
+    --accent-orchid-light: #7f46bd;
+    --accent-sky-light: #22659f;
+    --accent-steel-light: #565d6b;
+  }
+
+  .tokyo-night,
+  .palenight,
+  .void,
+  .cyberpunk {
+    color-scheme: dark;
+    /* Manga pages styles */
+    --manga-paper: var(--color-fg-base);
+    --manga-ink: var(--color-surface-deep);
+    --manga-line: var(--manga-paper);
+
+    /* Section lines */
+    --shade-alt: 22%;
+    --shade-deep: 40%;
+    --color-coral-rose: var(--accent-coral-dark);
+    --color-sage-green: var(--accent-sage-dark);
+    --color-amber-glow: var(--accent-amber-dark);
+    --color-glacier-blue: var(--accent-glacier-dark);
+    --color-orchid-purple: var(--accent-orchid-dark);
+    --color-sky-blue: var(--accent-sky-dark);
+    --color-steel-grey: var(--accent-steel-dark);
+    --success: 142 60% 55%;
+    --warning: 38 90% 62%;
+    --danger: 0 70% 62%;
+  }
+
+  .ashlight,
+  .cream {
+    color-scheme: light;
+    --manga-paper: var(--color-surface-base);
+    --manga-ink: var(--color-fg-base);
+    --manga-line: var(--manga-ink);
+    --shade-alt: 3%;
+    --shade-deep: 5%;
+    --color-coral-rose: var(--accent-coral-light);
+    --color-sage-green: var(--accent-sage-light);
+    --color-amber-glow: var(--accent-amber-light);
+    --color-glacier-blue: var(--accent-glacier-light);
+    --color-orchid-purple: var(--accent-orchid-light);
+    --color-sky-blue: var(--accent-sky-light);
+    --color-steel-grey: var(--accent-steel-light);
+    --success: 142 55% 38%;
+    --warning: 32 80% 42%;
+    --danger: 0 65% 48%;
+  }
+
+  /* Tokyo Night theme with custom accents  */
+  .tokyo-night {
+    --color-coral-rose: #f7768e;
+    --color-sage-green: #9ece6a;
+    --color-amber-glow: #e0af68;
+    --color-glacier-blue: #7dcfff;
+    --color-orchid-purple: #bb9af7;
+    --color-sky-blue: #7aa2f7;
+    --color-steel-grey: #a9b1d6;
+    --surface-base: 235 19% 13%;
+    --surface-elevated: 230 22% 18%;
+    --surface-hovered: 229 24% 23%;
+    --primary: 267 84% 79%;
+    --accent: 221 89% 72%;
+    --border: 229 24% 44%;
+    --fg-base: 229 73% 86%;
+    --fg-muted: 229 30% 71%;
+    --success: 89 51% 61%;
+    --warning: 35 66% 64%;
+    --danger: 349 89% 72%;
+  }
+
+  /* Palenight/Void themes uses default accents for dark themes in root */
+  .palenight {
+    --surface-base: 229 20% 20%;
+    --surface-elevated: 229 20% 24%;
+    --surface-hovered: 229 20% 28%;
+    --primary: 260 100% 78%;
+    --accent: 84 66% 73%;
+    --border: 0 1% 34%;
+    --fg-base: 229 7% 86%;
+    --fg-muted: 230 10% 76%;
+  }
+
+  .void {
+    --surface-base: 150 10% 9%;
+    --surface-elevated: 150 9% 13%;
+    --surface-hovered: 150 9% 18%;
+    --primary: 32 90% 50%;
+    --accent: 84 66% 73%;
+    --border: 140 6% 42%;
+    --fg-base: 110 12% 89%;
+    --fg-muted: 130 7% 67%;
+  }
+
+  /* Paper white theme uses default accents in root */
+  .ashlight {
+    --surface-base: 210 18% 98%;
+    --surface-elevated: 214 12% 94%;
+    --surface-hovered: 214 12% 91%;
+    --primary: 32 90% 50%;
+    --accent: 208 65% 38%;
+    --border: 214 12% 48%;
+    --fg-base: 220 16% 16%;
+    --fg-muted: 220 10% 34%;
+  }
+
+  /* Night City/cyberpunk uses custom accents */
+  .cyberpunk {
+    --color-coral-rose: #ff4d6d;
+    --color-sage-green: #c8ff4a;
+    --color-amber-glow: #ffd166;
+    --color-glacier-blue: #00e5ff;
+    --color-orchid-purple: #ff2bd6;
+    --color-sky-blue: #4d8bff;
+    --color-steel-grey: #9aa4b5;
+    --surface-base: 270 42% 6%;
+    --surface-elevated: 272 32% 11%;
+    --surface-hovered: 280 28% 16%;
+    --primary: 190 100% 55%;
+    --accent: 320 92% 60%;
+    --border: 285 30% 46%;
+    --fg-base: 185 35% 90%;
+    --fg-muted: 270 18% 68%;
+    --success: 130 90% 52%;
+    --warning: 48 100% 56%;
+    --danger: 340 90% 58%;
+  }
+
+  /* cream uses default light theme accents in root */
+  .cream {
+    --surface-base: 42 48% 92%;
+    --surface-elevated: 40 38% 87%;
+    --surface-hovered: 38 32% 82%;
+    --primary: 28 80% 40%;
+    --accent: 26 72% 31%;
+    --border: 32 22% 48%;
+    --fg-base: 25 32% 16%;
+    --fg-muted: 28 16% 34%;
+  }
+
+
+
+
+
+  @theme inline {
+    --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+    --font-pixel: var(--font-jersey), ui-monospace, monospace;
+  }
+
+  /* Color scheme */
+  @theme {
+
+    /* Surfaces */
+    --color-surface-base: hsl(var(--surface-base));
+    --color-surface-elevated: hsl(var(--surface-elevated));
+    --color-surface-hovered: hsl(var(--surface-hovered));
+    --color-surface-alt: color-mix(in srgb, #000 var(--shade-alt), hsl(var(--surface-base)));
+    --color-surface-deep: color-mix(in srgb, #000 var(--shade-deep), hsl(var(--surface-base)));
+    --color-fg-base: hsl(var(--fg-base));
+    --color-fg-muted: hsl(var(--fg-muted));
+
+
+    /* Brand */
+    --color-primary: hsl(var(--primary));
+    --color-accent: hsl(var(--accent));
+    --color-border: hsl(var(--border));
+
+
+    /* Info */
+    --color-success: hsl(var(--success));
+    --color-warning: hsl(var(--warning));
+    --color-danger: hsl(var(--danger));
+  }
+
+  /* Fonts and texts*/
+  @theme {
+    --text-smui: .8125rem;
+    --text-ui: .875rem;
+    --text-body: .9375rem;
+    --text-subheading: 1.125rem;
+    --text-heading: 3.5rem;
+
+    --tracking-default: 0;
+    --tracking-wide: 0.01em;
+  }
+}
+
+
+
+/* ===========================================================================
+   Utilities
+   ===========================================================================*/
+
+/* A frame of whole pixels with the corners left out. Set --edge for the color */
+@utility pixel-edge {
+  --px: 3px;
+  box-shadow: 0 calc(var(--px) * -1) var(--edge), 0 var(--px) var(--edge), calc(var(--px) * -1) 0 var(--edge), var(--px) 0 var(--edge);
+}
+
+@utility pixel-edge-thin {
+  --px: 2px;
+  box-shadow: 0 calc(var(--px) * -1) var(--edge), 0 var(--px) var(--edge), calc(var(--px) * -1) 0 var(--edge), var(--px) 0 var(--edge);
+}
+
+@utility input-field {
+  @apply pixel-edge-thin h-12 bg-surface-elevated p-3 placeholder:text-fg-muted focus:outline-none;
+
+  &:hover {
+    --edge: color-mix(in srgb, var(--color-fg-muted) 55%, transparent);
+  }
+
+  &:focus {
+    --edge: var(--color-accent);
+  }
+}
+
+@utility input-label {
+  @apply mb-1 text-smui text-fg-muted
+}
+
+/* The page column, the same on every page */
+@utility wrap {
+  @apply mx-auto w-full max-w-[75rem] px-4 sm:px-6;
+}
+
+@utility prose-theme {
+  --tw-prose-body: var(--color-fg-base);
+  --tw-prose-headings: var(--color-fg-base);
+  --tw-prose-lead: var(--color-fg-muted);
+  --tw-prose-links: var(--color-accent);
+  --tw-prose-bold: var(--color-fg-base);
+  --tw-prose-counters: var(--color-fg-muted);
+  --tw-prose-bullets: var(--color-fg-muted);
+  --tw-prose-hr: hsl(var(--border) / 0.4);
+  --tw-prose-quotes: var(--color-fg-muted);
+  --tw-prose-quote-borders: var(--color-accent);
+  --tw-prose-captions: var(--color-fg-muted);
+  --tw-prose-code: var(--color-accent);
+  --tw-prose-pre-code: var(--color-fg-base);
+  --tw-prose-pre-bg: var(--color-surface-elevated);
+  --tw-prose-th-borders: hsl(var(--border) / 0.6);
+  --tw-prose-td-borders: hsl(var(--border) / 0.4);
+}
+
+
+/* ===========================================================================
+   Components - frequently used styles across page 
+   =========================================================================== */
+
+@layer components {
+
+  /* Open-to-roles status light theme */
+  .status-dot {
+    flex-shrink: 0;
+    width: 0.5rem;
+    height: 0.5rem;
+    background: var(--color-success);
+  }
+
+  /* underline text link */
+  .link-draw {
+    background: linear-gradient(var(--color-accent), var(--color-accent)) 0 100% / 0 1px no-repeat;
+    transition: background-size 0.25s steps(8);
+  }
+
+  .link-draw:hover {
+    background-size: 100% 1px;
+  }
+
+  /* Default buttons styles  */
+  .btn-solid,
+  .btn-outline,
+  .btn-icon {
+    @apply pixel-edge;
+    display: inline-flex;
+    height: 2.75rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    padding-inline: 1.125rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .btn-solid {
+    --edge: var(--color-accent);
+    background: var(--color-accent);
+    color: var(--color-surface-deep);
+  }
+
+  .btn-solid:hover {
+    --edge: color-mix(in srgb, var(--color-accent) 82%, var(--color-fg-base));
+    background: var(--edge);
+  }
+
+  .btn-outline,
+  .btn-icon {
+    --edge: color-mix(in srgb, var(--color-fg-muted) 45%, var(--color-surface-base));
+    background: var(--color-surface-elevated);
+    color: var(--color-fg-base);
+  }
+
+  .btn-outline:hover,
+  .btn-icon:hover {
+    --edge: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .btn-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+  }
+
+  /* Pressed in by one pixel */
+  :is(.btn-solid, .btn-outline, .btn-icon):active {
+    transform: translateY(3px);
+  }
+
+  :is(.btn-solid, .btn-outline, .btn-icon, .tile):focus-visible {
+    outline-offset: 5px;
+  }
+
+  /* Quiet underlined link, brightens on hover */
+  .link-line {
+    text-decoration: underline;
+    text-decoration-color: hsl(var(--border));
+    text-underline-offset: 4px;
+
+  }
+
+  .link-line:hover {
+    text-decoration-color: var(--color-accent);
+  }
+
+  /* A tiled window. Focus follows the mouse when hover on different tile it gets focused, like in Hyprland */
+  .tile {
+    @apply pixel-edge;
+    background: var(--color-surface-base);
+  }
+
+  .tile:is(:hover, :focus-within) {
+    --edge: var(--color-accent);
+  }
+
+  .tile .tile:not(:hover, :focus-within),
+  .tile :is(.input-field, .pixel-edge-thin):not(:hover, :focus, :focus-within) {
+    --edge: color-mix(in srgb, var(--color-fg-muted) 24%, transparent);
+  }
+
+  /* The same gap between all windows */
+  .tiles {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.125rem;
+  }
+
+  .dither-top {
+    position: relative;
+  }
+
+  .dither-top::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 100%;
+    height: 12px;
+    background: inherit;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='12' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h4v4H0zM4 4h4v4H4zM12 4h4v4h-4zM0 8h4v4H0zM8 8h8v4H8z'/%3E%3C/svg%3E") repeat-x;
+    pointer-events: none;
+  }
+}
+
+@layer components {
+
+  /* Pixel canva */
+  .pixel-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    max-width: none;
+    image-rendering: pixelated;
+  }
+
+  /* Manga like grid */
+  .manga {
+    --gutter: 12px;
+    display: grid;
+    gap: var(--gutter);
+    padding: calc(var(--gutter) + 3px) var(--gutter) var(--gutter);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: 19rem auto 23rem 9rem;
+    grid-template-areas: "city city" "name name" "craft craft" "typing typing";
+    background: var(--color-surface-deep);
+  }
+
+  @media (min-width: 40rem) {
+    .manga {
+      grid-template-rows: 19rem auto 18rem 9rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .manga {
+      grid-template-columns: 1.25fr 1.1fr 0.7fr;
+      grid-template-rows: minmax(0, 1.15fr) minmax(min-content, 1fr);
+      grid-template-areas: "city craft craft" "city name typing";
+      height: calc(100svh - var(--header-h));
+      min-height: 40rem;
+      max-height: 75rem;
+    }
+  }
+
+  .manga-panel {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    border: 4px solid var(--manga-line);
+    background: var(--color-surface-base);
+  }
+
+  .manga-city {
+    grid-area: city;
+  }
+
+  .manga-craft {
+    grid-area: craft;
+  }
+
+  .manga-typing {
+    grid-area: typing;
+  }
+
+  .manga-name {
+    grid-area: name;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 1.5rem;
+    background: var(--manga-paper);
+    color: var(--manga-ink);
+  }
+
+  .manga-name p,
+  .manga-bubble p {
+    color: inherit;
+  }
+
+  .manga-bubble {
+    --edge: var(--manga-line);
+    @apply pixel-edge;
+    position: absolute;
+    max-width: 17rem;
+    padding: 0.625rem 0.875rem;
+    background: var(--manga-paper);
+    color: var(--manga-ink);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  /* Buttons printed on the paper */
+  .manga-name .btn-solid,
+  .manga-name .btn-outline {
+    --edge: var(--manga-ink);
+    background: var(--manga-ink);
+    color: var(--manga-paper);
+  }
+
+  .manga-name .btn-outline,
+  .manga-name .btn-solid:hover {
+    background: var(--manga-paper);
+    color: var(--manga-ink);
+  }
+
+  .manga-name .btn-outline:hover {
+    background: var(--manga-ink);
+    color: var(--manga-paper);
+  }
+
+  .manga :is(.manga-name, .manga-bubble) :focus-visible {
+    outline-color: var(--manga-ink);
+  }
+
+  /* Contribution squares for github chart */
+  .heat-columns {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: clamp(1px, 0.25vw, 3px);
+  }
+
+  .heat-week {
+    display: grid;
+    grid-template-rows: repeat(7, auto);
+    gap: inherit;
+    align-content: start;
+  }
+
+  .heat-day {
+    aspect-ratio: 1;
+  }
+
+  /* A bar of blocks */
+  .pixel-meter {
+    display: block;
+    height: 0.75rem;
+    background: var(--heat-0);
+  }
+
+  .pixel-meter>span {
+    display: block;
+    height: 100%;
+    background: var(--color-accent);
+  }
+
+  .pixel-meter,
+  .pixel-meter>span {
+    mask: linear-gradient(90deg, #000 6px, transparent 0) 0 0 / 8px 100%;
+  }
+}
+
+
+
+
+/* ===========================================================================
+   Media queries and animations
+   =========================================================================== */
+
+@media (min-width: 48rem) {
+  :root {
+    --header-h: 2.5rem;
+  }
+}
+
+.site-header {
+  view-transition-name: site-header;
+}
+
+::view-transition-group(site-header) {
+  z-index: 10;
+}
+
+::view-transition-old(.nav-forward) {
+  animation: 240ms steps(6) both slide-out-left;
+}
+
+::view-transition-new(.nav-forward) {
+  animation: 240ms steps(6) both slide-in-right;
+}
+
+::view-transition-old(.nav-back) {
+  animation: 240ms steps(6) both slide-out-right;
+}
+
+::view-transition-new(.nav-back) {
+  animation: 240ms steps(6) both slide-in-left;
+}
+
+@keyframes slide-out-left {
+  to {
+    transform: translateX(-24px);
+    opacity: 0;
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+}
+
+@keyframes slide-out-right {
+  to {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    transform: translateX(-24px);
+    opacity: 0;
+  }
+}
+
+/* Theme change: the new one comes down row by row, like a slow screen */
+.theme-wipe .site-header {
+  view-transition-name: none;
+}
+
+.theme-wipe::view-transition-old(root) {
+  animation: none;
+}
+
+.theme-wipe::view-transition-new(root) {
+  animation: theme-wipe 420ms steps(14);
+}
+
+@keyframes theme-wipe {
+  from {
+    clip-path: inset(0 0 100%);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* Paper version of /resume */
+@page {
+  size: A4;
+  margin: 12mm;
+}
+
+@media print {
+  html[class] {
+    color-scheme: light;
+    background: #fff;
+    --surface-base: 0 0% 100%;
+    --surface-elevated: 0 0% 100%;
+    --color-surface-hovered: #eee;
+    --edge: #ccc;
+    --fg-base: 0 0% 7%;
+    --fg-muted: 0 0% 27%;
+    --color-surface-base: #fff;
+    --color-surface-elevated: #fff;
+    --color-fg-base: #111;
+    --color-fg-muted: #444;
+    --color-accent: #3f6f1e !important;
+    font-size: 11px;
+  }
+
+  main {
+    padding-right: 1mm !important;
+  }
+
+  .site-header,
+  .site-footer,
+  .no-print {
+    display: none !important;
+  }
 }
