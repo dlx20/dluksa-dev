@@ -4,6 +4,7 @@ import "./globals.css";
 import ThemeProvider from "@/components/ThemeProvider";
 import type { ThemeProviderProps } from "next-themes";
 import { DEFAULT_THEME, THEME_IDS } from "@/lib/themes";
+import Header from "@/components/Header";
 
 // Theme props
 const THEME_PROPS = {
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="isolate flex min-h-svh flex-col font-mono bg-surface-base text-fg-base antialiased selection:bg-accent/30">
         <ThemeProvider {...THEME_PROPS}>
+          <Header />
           <div className="flex flex-1 flex-col overflow-x-clip">{children}</div>
         </ThemeProvider>
       </body>

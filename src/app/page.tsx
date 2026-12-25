@@ -10,6 +10,8 @@ export default function Home() {
         <button className="btn-solid mt-6">A button</button>
       </div>
       <ThemeSwitcher />
+      <ThemeSwitcher />
+      <ThemeSwitcher />
       <Logo />
     </main>
   );

@@ -33,6 +33,7 @@ const SlidingPanel = ({
       )}
     >
       <div
+        // animate row transitions
         className={clsx(
           "grid transition-[grid-template-rows] duration-150 ease-[steps(6)] motion-reduce:transition-none",
           open ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
