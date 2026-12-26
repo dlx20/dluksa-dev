@@ -8,7 +8,7 @@ export default function AccentSwitcher() {
   const accent = useAccent();
   return (
     <fieldset>
-      <legend className="mb-3 font-pixel text-2xl leading-none">Accent</legend>
+      <legend className="mb-3 font-display text-lg leading-none">Accent</legend>
       <div className="flex gap-1.5">
         <button
           type="button"

@@ -27,7 +27,7 @@ const SlidingPanel = ({
       className={clsx(
         "absolute inset-x-0 top-0 z-[-1] bg-surface-elevated pt-(--header-h)",
         "shadow-[0_3px_0_var(--edge)] duration-150 motion-reduce:transition-none",
-        open ? "transition-opacity" : "transition-[opacity, visibility]",
+        open ? "transition-opacity" : "transition-[opacity,visibility]",
         !open && ["pointer-events-none invisible opacity-0", closedClassName],
         className,
       )}

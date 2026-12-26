@@ -11,7 +11,7 @@ import { isActivePath } from "@/lib/nav";
 import Logo from "./Logo";
 import SlidingPanel from "./SlidingPanel";
 import ThemeSwitcher from "./ThemeSwitcher";
-import { id } from "zod/locales";
+
 
 type Panel = "nav" | "settings" | null;
 

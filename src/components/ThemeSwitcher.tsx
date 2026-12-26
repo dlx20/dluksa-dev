@@ -12,7 +12,7 @@ export default function ThemeSwitcher({ className }: { className?: string }) {
   return (
     <div className={clsx("flex flex-col gap-4 text-ui", className)}>
       <fieldset>
-        <legend className="mb-3 font-pixel text-2xl leading-none">
+        <legend className="mb-3 font-display text-lg leading-none">
           Time of Day
         </legend>
         <div className="flex flex-col gap-1">

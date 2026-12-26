@@ -2,6 +2,7 @@ export type Scheme = "light" | "dark";
 
 // Themes
 export const themes = [
+  { name: "Unit Eva 001", class: "eva", scheme: "dark", time: "Red alert" },
   {
     name: "Tokyo Night",
     class: "tokyo-night",
@@ -22,7 +23,7 @@ export const themes = [
 
 export type ThemeId = (typeof themes)[number]["class"];
 export const THEME_IDS: ThemeId[] = themes.map((t) => t.class);
-export const DEFAULT_THEME: ThemeId = "tokyo-night";
+export const DEFAULT_THEME: ThemeId = "eva";
 
 // Next theme on clicking T
 export const nextTheme = (id?: string): ThemeId =>

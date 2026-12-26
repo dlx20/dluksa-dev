@@ -30,11 +30,10 @@
     text-size-adjust: 100%;
   }
 
-  /* Pixel font */
+  /* font */
   h1,
   h2 {
-    @apply font-pixel font-normal;
-    font-synthesis: none;
+    @apply font-display;
   }
 
   /* Normal text */
@@ -98,12 +97,9 @@
   .tokyo-night,
   .palenight,
   .void,
-  .cyberpunk {
+  .cyberpunk,
+  .eva {
     color-scheme: dark;
-    /* Manga pages styles */
-    --manga-paper: var(--color-fg-base);
-    --manga-ink: var(--color-surface-deep);
-    --manga-line: var(--manga-paper);
 
     /* Section lines */
     --shade-alt: 22%;
@@ -123,9 +119,6 @@
   .ashlight,
   .cream {
     color-scheme: light;
-    --manga-paper: var(--color-surface-base);
-    --manga-ink: var(--color-fg-base);
-    --manga-line: var(--manga-ink);
     --shade-alt: 3%;
     --shade-deep: 5%;
     --color-coral-rose: var(--accent-coral-light);
@@ -138,6 +131,27 @@
     --success: 142 55% 38%;
     --warning: 32 80% 42%;
     --danger: 0 65% 48%;
+  }
+
+  .eva {
+    --color-coral-rose: #f07a62;
+    --color-sage-green: #84c766;
+    --color-amber-glow: #f0c24e;
+    --color-glacier-blue: #6ad6c9;
+    --color-orchid-purple: #c7a0ee;
+    --color-sky-blue: #93b1f5;
+    --color-steel-grey: #a99cc0;
+    --surface-base: 262 39% 14%;
+    --surface-elevated: 263 38% 19%;
+    --surface-hovered: 262 36% 25%;
+    --primary: 30 89% 55%;
+    --accent: 101 46% 59%;
+    --border: 261 19% 51%;
+    --fg-base: 262 62% 87%;
+    --fg-muted: 262 26% 72%;
+    --success: 102 58% 67%;
+    --warning: 43 84% 62%;
+    --danger: 10 83% 66%;
   }
 
   /* Tokyo Night theme with custom accents  */
@@ -170,8 +184,8 @@
     --primary: 260 100% 78%;
     --accent: 84 66% 73%;
     --border: 0 1% 34%;
-    --fg-base: 229 7% 86%;
-    --fg-muted: 230 10% 76%;
+    --fg-base: 229 48% 85%;
+    --fg-muted:  229 24% 73%;
   }
 
   .void {
@@ -181,8 +195,8 @@
     --primary: 32 90% 50%;
     --accent: 84 66% 73%;
     --border: 140 6% 42%;
-    --fg-base: 110 12% 89%;
-    --fg-muted: 130 7% 67%;
+    --fg-base: 120 26% 82%;
+    --fg-muted: 130 11% 66%;
   }
 
   /* Paper white theme uses default accents in root */
@@ -193,8 +207,8 @@
     --primary: 32 90% 50%;
     --accent: 208 65% 38%;
     --border: 214 12% 48%;
-    --fg-base: 220 16% 16%;
-    --fg-muted: 220 10% 34%;
+    --fg-base: 218 28% 28%;
+    --fg-muted: 218 14% 40%;
   }
 
   /* Night City/cyberpunk uses custom accents */
@@ -212,8 +226,8 @@
     --primary: 190 100% 55%;
     --accent: 320 92% 60%;
     --border: 285 30% 46%;
-    --fg-base: 185 35% 90%;
-    --fg-muted: 270 18% 68%;
+    --fg-base: 185 50% 82%;
+    --fg-muted: 270 24% 71%;
     --success: 130 90% 52%;
     --warning: 48 100% 56%;
     --danger: 340 90% 58%;
@@ -227,8 +241,8 @@
     --primary: 28 80% 40%;
     --accent: 26 72% 31%;
     --border: 32 22% 48%;
-    --fg-base: 25 32% 16%;
-    --fg-muted: 28 16% 34%;
+    --fg-base: 26 36% 24%;
+    --fg-muted: 28 19% 34%;
   }
 
 }
@@ -237,7 +251,7 @@
 
 @theme inline {
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
-  --font-pixel: var(--font-jersey), ui-monospace, monospace;
+  --font-sans: var(--font-geist), ui-sans-serif, sans-serif;
 }
 
 /* Color scheme */
@@ -284,19 +298,25 @@
    Utilities
    ===========================================================================*/
 
-/* A frame of whole pixels with the corners left out. Set --edge for the color */
-@utility pixel-edge {
-  --px: 3px;
-  box-shadow: 0 calc(var(--px) * -1) var(--edge), 0 var(--px) var(--edge), calc(var(--px) * -1) 0 var(--edge), var(--px) 0 var(--edge);
+
+/* Headings and numbers */
+
+
+@utility font-display {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.025em;
 }
 
-@utility pixel-edge-thin {
-  --px: 2px;
-  box-shadow: 0 calc(var(--px) * -1) var(--edge), 0 var(--px) var(--edge), calc(var(--px) * -1) 0 var(--edge), var(--px) 0 var(--edge);
+/* A square frame. */
+@utility plate {
+  clip-path: inset(0);
+  box-shadow: inset 0 0 0 1.5px var(--edge);
 }
+
 
 @utility input-field {
-  @apply pixel-edge-thin h-12 bg-surface-elevated p-3 placeholder:text-fg-muted focus:outline-none;
+  @apply plate h-12 bg-surface-elevated p-3 placeholder:text-fg-muted focus:outline-none;
 
   &:hover {
     --edge: color-mix(in srgb, var(--color-fg-muted) 55%, transparent);
@@ -364,7 +384,7 @@
   .btn-solid,
   .btn-outline,
   .btn-icon {
-    @apply pixel-edge;
+    @apply plate;
     display: inline-flex;
     height: 2.75rem;
     flex-shrink: 0;
@@ -408,14 +428,19 @@
     padding: 0;
   }
 
+  .btn-solid:focus-visible {
+    outline-color: var(--color-surface-deep);
+   }
+
   /* Pressed in by one pixel */
   :is(.btn-solid, .btn-outline, .btn-icon):active {
     transform: translateY(3px);
   }
 
   :is(.btn-solid, .btn-outline, .btn-icon, .tile):focus-visible {
-    outline-offset: 5px;
+    outline-offset: -5px;
   }
+
 
   /* Quiet underlined link, brightens on hover */
   .link-line {
@@ -431,16 +456,25 @@
 
   /* A tiled window. Focus follows the mouse when hover on different tile it gets focused, like in Hyprland */
   .tile {
-    @apply pixel-edge;
+    @apply plate;
+    position: relative;
     background: var(--color-surface-base);
   }
+  .tile::after {
+    @apply plate;
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+      pointer-events: none;
+   }
 
   .tile:is(:hover, :focus-within) {
     --edge: var(--color-accent);
   }
 
   .tile .tile:not(:hover, :focus-within),
-  .tile :is(.input-field, .pixel-edge-thin):not(:hover, :focus, :focus-within) {
+  .tile :is(.input-field, .plate):not(:hover, :focus, :focus-within) {
     --edge: color-mix(in srgb, var(--color-fg-muted) 24%, transparent);
   }
 
@@ -451,18 +485,8 @@
     gap: 1.125rem;
   }
 
-  .dither-top {
-    position: relative;
-  }
-
-  .dither-top::before {
-    content: "";
-    position: absolute;
-    inset: auto 0 100%;
-    height: 12px;
-    background: inherit;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='12' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h4v4H0zM4 4h4v4H4zM12 4h4v4h-4zM0 8h4v4H0zM8 8h8v4H8z'/%3E%3C/svg%3E") repeat-x;
-    pointer-events: none;
+  .line-top {
+    border-top: 1px solid var(--edge);
   }
 }
 
@@ -477,104 +501,7 @@
     image-rendering: pixelated;
   }
 
-  /* Manga like grid */
-  .manga {
-    --gutter: 12px;
-    display: grid;
-    gap: var(--gutter);
-    padding: calc(var(--gutter) + 3px) var(--gutter) var(--gutter);
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: 19rem auto 23rem 9rem;
-    grid-template-areas: "city city" "name name" "craft craft" "typing typing";
-    background: var(--color-surface-deep);
-  }
 
-  @media (min-width: 40rem) {
-    .manga {
-      grid-template-rows: 19rem auto 18rem 9rem;
-    }
-  }
-
-  @media (min-width: 64rem) {
-    .manga {
-      grid-template-columns: 1.25fr 1.1fr 0.7fr;
-      grid-template-rows: minmax(0, 1.15fr) minmax(min-content, 1fr);
-      grid-template-areas: "city craft craft" "city name typing";
-      height: calc(100svh - var(--header-h));
-      min-height: 40rem;
-      max-height: 75rem;
-    }
-  }
-
-  .manga-panel {
-    position: relative;
-    min-width: 0;
-    overflow: hidden;
-    border: 4px solid var(--manga-line);
-    background: var(--color-surface-base);
-  }
-
-  .manga-city {
-    grid-area: city;
-  }
-
-  .manga-craft {
-    grid-area: craft;
-  }
-
-  .manga-typing {
-    grid-area: typing;
-  }
-
-  .manga-name {
-    grid-area: name;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 1.5rem;
-    background: var(--manga-paper);
-    color: var(--manga-ink);
-  }
-
-  .manga-name p,
-  .manga-bubble p {
-    color: inherit;
-  }
-
-  .manga-bubble {
-    --edge: var(--manga-line);
-    @apply pixel-edge;
-    position: absolute;
-    max-width: 17rem;
-    padding: 0.625rem 0.875rem;
-    background: var(--manga-paper);
-    color: var(--manga-ink);
-    font-size: 0.875rem;
-    line-height: 1.5;
-  }
-
-  /* Buttons printed on the paper */
-  .manga-name .btn-solid,
-  .manga-name .btn-outline {
-    --edge: var(--manga-ink);
-    background: var(--manga-ink);
-    color: var(--manga-paper);
-  }
-
-  .manga-name .btn-outline,
-  .manga-name .btn-solid:hover {
-    background: var(--manga-paper);
-    color: var(--manga-ink);
-  }
-
-  .manga-name .btn-outline:hover {
-    background: var(--manga-ink);
-    color: var(--manga-paper);
-  }
-
-  .manga :is(.manga-name, .manga-bubble) :focus-visible {
-    outline-color: var(--manga-ink);
-  }
 
   /* Contribution squares for github chart */
   .heat-columns {
@@ -592,7 +519,8 @@
   }
 
   .heat-day {
-    aspect-ratio: 1;
+    aspect-ratio: 0.88;
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
   }
 
   /* A bar of blocks */
@@ -610,7 +538,7 @@
 
   .pixel-meter,
   .pixel-meter>span {
-    mask: linear-gradient(90deg, #000 6px, transparent 0) 0 0 / 8px 100%;
+    mask: repeating-linear-gradient(115deg, #000 0 6px, transparent 0 9px);
   }
 }
 

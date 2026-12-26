@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import { string } from "zod";
+
 
 type LogoProps = { className?: string };
 
@@ -12,9 +12,9 @@ const TILE: [number, number, number, number][] = [
 // logo initials
 const MARK: [number, number, number, number][] = [
   // opening bracket
-  [1, 7, 2, 8],
+  [2, 7, 2, 8],
   [2, 7, 3, 2],
-  [1, 13, 3, 2],
+  [2, 13, 3, 2],
   // core dot
   [5, 10, 2, 2],
   // inverse L

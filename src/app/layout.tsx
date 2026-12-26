@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Jersey_10, JetBrains_Mono } from "next/font/google";
+import { Geist, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import ThemeProvider from "@/components/ThemeProvider";
 import type { ThemeProviderProps } from "next-themes";
@@ -19,9 +19,8 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   subsets: ["latin", "latin-ext"],
 });
-const jersey = Jersey_10({
-  variable: "--font-jersey",
-  weight: "400",
+const geist = Geist({
+  variable: "--font-geist",
   subsets: ["latin", "latin-ext"],
 });
 
@@ -33,7 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${jetbrainsMono.variable} ${jersey.variable}`}
+      className={`${jetbrainsMono.variable} ${geist.variable}`}
       suppressHydrationWarning
     >
       <head>
