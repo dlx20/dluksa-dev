@@ -115,7 +115,7 @@ export default function ContributionGraph({ weeks }: { weeks: Day[][] }) {
               {long(picked.date)}
             </>
           ) : (
-            "Pick a day to see anumber"
+            "Pick a day to see a number"
           )}
         </p>
         <p aria-hidden className="flex items-center gap-1.5 text-fg-muted">

@@ -1,20 +1,24 @@
+import GithubActivity from "@/components/GithubActivity";
 import PageSection from "@/components/PageSection";
-import ThemeSwitcher from "@/components/ThemeSwitcher";
+import { getActivity } from "@/lib/activity";
+import { getProjects } from "@/lib/github";
 
-export default function Home() {
+export default async function Home() {
+  const [activity, projects] = await Promise.all([getActivity(), getProjects().catch(() => [])]);
+
   return (
     <main>
-      <PageSection title="Hello hexagons" text="Every color here is a token.">
-        <div className="tiles md:grid-cols-2">
-          <div className="tile flex flex-wrap items-center gap-4 p-6">
-            <button className="btn-solid">A button</button>
-            <button className="btn-outline">Another one</button>
-            <span className="status-dot" />
-          </div>
-          <div className="tile p-6">
-            <ThemeSwitcher />
-          </div>
-        </div>
+      <PageSection title="My projects">
+        <ul className="tile p-6">
+          {projects.map(({ slug, name, summary }) => (
+            <li key={slug} className="py-2">
+              <b>{name}</b> <span className="text-fg-muted">{summary}</span>
+            </li>
+          ))}
+        </ul>
+      </PageSection>
+      <PageSection alt title="A year on GitHub">
+        {activity ? <GithubActivity activity={activity} /> : <p>GitHub isn&apos;t answering.</p>}
       </PageSection>
     </main>
   );
