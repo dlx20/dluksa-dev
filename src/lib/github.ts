@@ -1,9 +1,6 @@
 import { cache } from "react";
 import { formatReadme, getReadmeSummary } from "./readme";
-import { Url } from "next/dist/shared/lib/router/router";
-import { headers } from "next/headers";
-import { he } from "zod/locales";
-import { string } from "zod";
+import { HIDDEN_REPOS, LOCAL_PROJECTS, REPO_INTROS } from "@/content/projects";
 
 const TOKEN = process.env.GITHUB_ACCESS_TOKEN;
 const USERNAME = process.env.GITHUB_USERNAME;
@@ -73,7 +70,7 @@ const toProject = (
 ): Project => {
   const source =
     !rawReadme || isTemplate(rawReadme)
-      ? "There is no readme for thios project"
+      ? (REPO_INTROS[repo.name] ?? "")
       : rawReadme;
   const readme = formatReadme(source, repo.full_name, repo.default_branch);
 
@@ -200,21 +197,23 @@ export const fetchLatestCommit = cache(
 // fetch all projects repos on git
 export const getProjects = cache(async (): Promise<Project[]> => {
   const repos = (await fetchGithubRepos()).filter(
-    (repo) => !repo.fork && !repo.archived,
+    (repo) => !repo.fork && !repo.archived && !HIDDEN_REPOS.includes(repo.name),
   );
   const projects = await Promise.all(
-    repos.map(async (repos) => {
+    repos.map(async (repo) => {
       const [readme, commit] = await Promise.all([
-        fetchRepoReadme(repos.name),
-        fetchLatestCommit(repos.name, repos.default_branch),
+        fetchRepoReadme(repo.name),
+        fetchLatestCommit(repo.name, repo.default_branch),
       ]);
-      return toProject(repos, readme ?? "", commit);
+      return toProject(repo, readme ?? "", commit);
     }),
   );
 
-  return [...projects].sort((a, b) => b.pushedAt.localeCompare(a.pushedAt));
+  // Newest push first, then work that isn't on GitHub
+  return [...projects, ...LOCAL_PROJECTS].sort((a, b) =>
+    b.pushedAt.localeCompare(a.pushedAt),
+  );
 });
-
 
 // get specific repo/project by name
 export const getProject = async (slug: string): Promise<Project | undefined> =>
