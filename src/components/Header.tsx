@@ -12,7 +12,6 @@ import Logo from "./Logo";
 import SlidingPanel from "./SlidingPanel";
 import ThemeSwitcher from "./ThemeSwitcher";
 
-
 type Panel = "nav" | "settings" | null;
 
 export default function Header() {
