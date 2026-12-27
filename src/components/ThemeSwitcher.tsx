@@ -5,7 +5,7 @@ import { FiCheck } from "react-icons/fi";
 import { useActiveTheme } from "@/lib/theme";
 import { themes } from "@/lib/themes";
 import AccentSwitcher from "./AccentSwitcher";
-
+import Scene from "./Scene";
 
 export default function ThemeSwitcher({ className }: { className?: string }) {
   const { theme, setTheme } = useActiveTheme();
@@ -20,7 +20,7 @@ export default function ThemeSwitcher({ className }: { className?: string }) {
             const active = theme === id;
             return (
               <label
-              key={id}
+                key={id}
                 className={clsx(
                   "flex cursor-pointer items-center gap-4 outline-offset-0 outline-accent p-2 hover:bg-surface-hovered has-focus-visible:outline-2",
                   active && "bg-accent/15",
@@ -34,9 +34,13 @@ export default function ThemeSwitcher({ className }: { className?: string }) {
                   onChange={() => setTheme(id)}
                   className="sr-only"
                 />
-                <span className={clsx(id, "flex h-13 w-28 shrink-0")}>
-                  <span className="flex-3 bg-[hsl(var(--surface-base))]" />
-                  <span className="flex-1 bg-[hsl(var(--accent))]" />
+                <span
+                  className={clsx(
+                    id,
+                    "relative h-13 w-28 shrink-0 overflow-hidden",
+                  )}
+                >
+                  <Scene theme={id} cell={2} />
                 </span>
                 <span className="min-w-0">
                   <span className={"block font-medium"}>{name}</span>
