@@ -28,7 +28,7 @@ export default function GithubActivity({ activity }: { activity: Activity }) {
       <div className="tile p-4 sm:p-8">
         <ContributionGraph weeks={weeks} />
       </div>
-      <div className="tiles lg:grid-cols-[minmax(0,1.25fr)_minamx(0,1fr)]">
+      <div className="tiles lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
         <dl className="tiles grid-cols-2">
           {stats.map(({ value, text }) => (
             <div
