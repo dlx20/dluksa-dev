@@ -11,6 +11,7 @@ import { isActivePath } from "@/lib/nav";
 import Logo from "./Logo";
 import SlidingPanel from "./SlidingPanel";
 import ThemeSwitcher from "./ThemeSwitcher";
+import { useGround } from "@/lib/ground";
 
 type Panel = "nav" | "settings" | null;
 
@@ -19,6 +20,7 @@ export default function Header() {
   const pathname = usePathname();
   const header = useRef<HTMLElement>(null);
   const [openPanel, setOpenPanel] = useState<Panel>(null);
+  useGround(header, pathname)
   const toggle = (panel: Panel) =>
     setOpenPanel((current) => (current === panel ? null : panel));
 
@@ -65,7 +67,9 @@ export default function Header() {
   return (
     <header
       ref={header}
-      className="site-header sticky top-0 z-50 flex h-(--header-h) items-center gap-2 bg-surface-base px-2 shadow-[0_3px_0_var(--edge)]"
+      data-over={pathname === "/" ? "hero": "page"}
+      data-open={openPanel ? "": undefined}
+      className="site-header sticky top-0 z-50 flex h-(--header-h) items-center gap-2 px-2"
     >
       <Link
         href={`/`}
