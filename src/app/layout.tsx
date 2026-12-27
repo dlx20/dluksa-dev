@@ -5,6 +5,7 @@ import ThemeProvider from "@/components/ThemeProvider";
 import type { ThemeProviderProps } from "next-themes";
 import { DEFAULT_THEME, THEME_IDS } from "@/lib/themes";
 import Header from "@/components/Header";
+import Footer from "@/components/footer";
 
 // Theme props
 const THEME_PROPS = {
@@ -47,6 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ThemeProvider {...THEME_PROPS}>
           <Header />
           <div className="flex flex-1 flex-col overflow-x-clip">{children}</div>
+          <Footer />
         </ThemeProvider>
       </body>
     </html>
