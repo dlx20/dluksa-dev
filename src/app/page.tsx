@@ -1,12 +1,85 @@
+import GithubActivity from "@/components/GithubActivity";
 import HexHero from "@/components/hero/HexHero";
 import PageSection from "@/components/PageSection";
+import PageTransition from "@/components/PageTransition";
+import ProjectCard from "@/components/ProjectCard";
+import { FEATURED } from "@/content/projects";
+import { getActivity } from "@/lib/activity";
+import { getProjects } from "@/lib/github";
 
-export default function Home() {
+export default async function Home() {
+  const [activity, projects] = await Promise.all([
+    getActivity(),
+    getProjects().catch((error) => {
+      console.error("Failed to load projects:", error);
+      return [];
+    }),
+  ]);
+
+  const otherProjects = projects
+    .filter(({ slug }) => slug !== FEATURED.slug)
+    .slice(0, 4);
+
   return (
-    <main className="flex w-full flex-1 flex-col">
-      <HexHero />
-      <PageSection title="First section"><p className="min-h-96">Scroll slowly and watch the header.</p></PageSection>
-      <PageSection alt title="Second section"><p className="min-h-screen">It takes the color of each section.</p></PageSection>
-    </main>
+    <PageTransition>
+      <main className="flex w-full flex-1 flex-col">
+        <HexHero />
+
+        {/* Featured section */}
+        <PageSection title="Featured project">
+          <div className="tiles lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+            <div className="tile bg-surface-deep h-50 w-auto">
+              Visuals of featured project
+            </div>
+            <div className="tiles lg:grid-rows-[1fr_auto]">
+              <div className="tile flex flex-col p-5 sm:p-8">
+                <h3 className="font-display text-xl leading-tight sm:text-2xl">
+                  Featured title
+                </h3>
+                <p className="mt-4 text-body leading-relaxed text-fg-muted">
+                  Featured description/text
+                </p>
+                <p className="mt-4 text-body leading-relaxed text-fg-muted">
+                  Featured demo text
+                </p>
+              </div>
+            </div>
+          </div>
+        </PageSection>
+
+        {/* other projects  */}
+        <PageSection
+          alt
+          title="Other projects"
+          text="Stars and updates fetched live from git"
+          link={{ href: "/projects", label: "All projects" }}
+        >
+          <div className="tiles md:grid-cols-2">
+            {otherProjects.map((project) => (
+              <ProjectCard key={project.slug} project={project} />
+            ))}
+          </div>
+          {otherProjects.length === 0 && (
+            <p className="tile p-6 text-fg-muted">
+              GitHub ins&apos;t answering right now. Try again later...
+            </p>
+          )}
+        </PageSection>
+
+        {/* Github stats section */}
+        <PageSection
+          title="Github records"
+          text="One hexagon is one day. The numbers fetched live from git"
+        >
+          {activity ? (
+            <GithubActivity activity={activity} />
+          ) : (
+            <p className="tile p-6 text-fg-muted">
+              GitHub ins&apos;t answering right now. Try again later...
+            </p>
+          )}
+        </PageSection>
+      </main>
+    </PageTransition>
   );
 }

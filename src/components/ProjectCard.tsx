@@ -10,60 +10,57 @@ type ProjectCardProps = {
   wide?: boolean;
 };
 
-export const projectTags = ({ topics, language }: ProjectSummary) => {
+export const projectTags = ({ topics, language }: ProjectSummary) =>
   topics.length ? topics.slice(0, 4) : language ? [language] : [];
 
-  export default function ProjectCard({
-    project,
-    className,
-    headingLevel: Heading = "h3",
-    wide,
-  }: ProjectCardProps) {
-    const summary = (project.summary || project.description || "").replace(
-      /[*_`]/g,
-      "",
-    );
-    // const tags = projectTags(project).slice(0, 3).map((tag) => getTech(tag).label)
+export default function ProjectCard({
+  project,
+  className,
+  headingLevel: Heading = "h3",
+  wide,
+}: ProjectCardProps) {
+  const summary = (project.summary || project.description || "").replace(
+    /[*_`]/g,
+    "",
+  );
+  // const tags = projectTags(project).slice(0, 3).map((tag) => getTech(tag).label)
 
-    return (
-      <article
-        className={clsx(
-          "tile group relative flex h-full flex-col",
-          wide && "md:col-span-2 md:flex-row",
-          className,
-        )}
-      >
-        {/* <ProjectArt></ProjectArt> */}
-        <div className="flex flex-1 flex-col gap-3 p-5 sm:p-6">
-          <div className="flex items-center justify-between gap-3">
-            <Heading className="min-w-0 truncate font-display text-xl leading-tight">
-              <Link
-                href={`/projects/${project.slug}`}
-                transitionTypes={["nav-forward"]}
-                className="after:absolute after:inset-0"
-              >
-                {project.name}
-              </Link>
-            </Heading>
-            {project.stars > 0 && (
-              <span className="flex items-center gap-1 text-smui text-fg-muted">
-                <FiStar size={12} aria-hidden />
-                {project.stars}
-                <span className="sr-only">GitHub stars</span>
-              </span>
-            )}
-          </div>
-          <p className="line-clamp-3 text-ui leading-relaxed text-fg-muted">
-            {summary}
-          </p>
-          <p className="mt-auto flex justify-between gap-3 pt-2 text-xs text-fg-muted">
-            <span className="truncate">{`tags here`}</span>
-            <span className="shrin-0">
-              {project.url ? "pushed at" : "pushed at"}
+  return (
+    <article
+      className={clsx(
+        "tile group relative flex h-full flex-col",
+        wide && "md:col-span-2 md:flex-row",
+        className,
+      )}
+    >
+      {/* <ProjectArt></ProjectArt> */}
+      <div className="flex flex-1 flex-col gap-3 p-5 sm:p-6">
+        <div className="flex items-center justify-between gap-3">
+          <Heading className="min-w-0 truncate font-display text-xl leading-tight">
+            <Link
+              href={`/projects/${project.slug}`}
+              transitionTypes={["nav-forward"]}
+              className="after:absolute after:inset-0"
+            >
+              {project.name}
+            </Link>
+          </Heading>
+          {project.stars > 0 && (
+            <span className="flex items-center gap-1 text-smui text-fg-muted">
+              <FiStar size={12} aria-hidden />
+              {project.stars}
+              <span className="sr-only">GitHub stars</span>
             </span>
-          </p>
+          )}
         </div>
-      </article>
-    );
-  }
-};
+        <p className="line-clamp-3 text-ui leading-relaxed text-fg-muted">
+          {summary}
+        </p>
+        <p className="mt-auto flex justify-between gap-3 pt-2 text-xs text-fg-muted">
+          <span className="truncate">{`tags here`}</span>
+          <span className="shrink-0">{project.url ? `${project.pushedAt}` : "pushed at"}</span>
+        </p>
+      </div>
+    </article>
+  );
+}
