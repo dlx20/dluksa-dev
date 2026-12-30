@@ -1,14 +1,16 @@
 import Link from "next/link";
 import { FiStar } from "react-icons/fi";
 import clsx from "clsx";
-import type { ProjectSummary } from "@/lib/github";
+import type { LatestCommit, ProjectSummary } from "@/lib/github";
 import TimeAgo from "./TimeAgo";
+import { FiFolder } from "react-icons/fi";
 
 type ProjectCardProps = {
   project: ProjectSummary;
   className?: string;
   headingLevel?: "h2" | "h3";
   wide?: boolean;
+  commit: LatestCommit | null;
 };
 
 export const projectTags = ({ topics, language }: ProjectSummary) =>
@@ -19,6 +21,7 @@ export default function ProjectCard({
   className,
   headingLevel: Heading = "h3",
   wide,
+  commit,
 }: ProjectCardProps) {
   const summary = (project.summary || project.description || "").replace(
     /[*_`]/g,
@@ -43,7 +46,10 @@ export default function ProjectCard({
               transitionTypes={["nav-forward"]}
               className="after:absolute after:inset-0"
             >
-              {project.name}
+              <span className="flex gap-2 items-center hover:text-accent">
+                <FiFolder />
+                {project.name}
+              </span>
             </Link>
           </Heading>
           {project.stars > 0 && (
@@ -58,9 +64,11 @@ export default function ProjectCard({
           {summary}
         </p>
         <div className="mt-auto flex items-end justify-between gap-3 pt-2 text-xs text-fg-muted">
-          <ul>
+          <ul className="flex min-w-0 flex-wrap gap-1.5">
             {tags.map((tag) => (
-              <li key={tag} className="plate px-2 py-1 whitespace-nowrap ">{tag}</li>
+              <li key={tag} className="plate px-2 py-1 whitespace-nowrap ">
+                {tag}
+              </li>
             ))}
           </ul>
           <span className="shrink-0 py-1">
@@ -70,6 +78,18 @@ export default function ProjectCard({
               project.pushedAt.slice(0, 3)
             )}
           </span>
+        </div>
+
+        <div className="flex items-center justify-between border-t border-fg-muted/20">
+            
+          {/* additions and deletions */}
+          <span className="flex items-center text-smui">
+            <span className="text-success">+{commit?.additions}</span>/
+            <span className="text-danger">-{commit?.deletions}</span>
+          </span>
+          <p className="truncate text-smui px-2">{commit?.message}</p>
+          {/* commit SHA */}
+          <span className="text-smui">{commit?.sha}</span>
         </div>
       </div>
     </article>

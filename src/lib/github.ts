@@ -160,7 +160,7 @@ export const fetchRepoReadme = cache(
   },
 );
 
-type githubCommit = {
+export type githubCommit = {
   sha: string;
   commit: { message: string; author: { date: string } | null };
   stats?: { additions: number; deletions: number };
