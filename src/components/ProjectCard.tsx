@@ -24,7 +24,7 @@ export default function ProjectCard({
     /[*_`]/g,
     "",
   );
-  // const tags = projectTags(project).slice(0, 3).map((tag) => getTech(tag).label)
+  const tags = projectTags(project).slice(0, 3);
 
   return (
     <article
@@ -57,16 +57,20 @@ export default function ProjectCard({
         <p className="line-clamp-3 text-ui leading-relaxed text-fg-muted">
           {summary}
         </p>
-        <p className="mt-auto flex justify-between gap-3 pt-2 text-xs text-fg-muted">
-          <span className="truncate">{`tags here`}</span>
-          <span className="shrink-0">
+        <div className="mt-auto flex items-end justify-between gap-3 pt-2 text-xs text-fg-muted">
+          <ul>
+            {tags.map((tag) => (
+              <li key={tag} className="plate px-2 py-1 whitespace-nowrap ">{tag}</li>
+            ))}
+          </ul>
+          <span className="shrink-0 py-1">
             {project.url ? (
               <TimeAgo commitTime={project.pushedAt} />
             ) : (
-              project.pushedAt.slice(0, 4)
+              project.pushedAt.slice(0, 3)
             )}
           </span>
-        </p>
+        </div>
       </div>
     </article>
   );
