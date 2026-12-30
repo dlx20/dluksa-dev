@@ -2,6 +2,7 @@ import Link from "next/link";
 import { FiStar } from "react-icons/fi";
 import clsx from "clsx";
 import type { ProjectSummary } from "@/lib/github";
+import TimeAgo from "./TimeAgo";
 
 type ProjectCardProps = {
   project: ProjectSummary;
@@ -58,7 +59,13 @@ export default function ProjectCard({
         </p>
         <p className="mt-auto flex justify-between gap-3 pt-2 text-xs text-fg-muted">
           <span className="truncate">{`tags here`}</span>
-          <span className="shrink-0">{project.url ? `${project.pushedAt}` : "pushed at"}</span>
+          <span className="shrink-0">
+            {project.url ? (
+              <TimeAgo commitTime={project.pushedAt} />
+            ) : (
+              project.pushedAt.slice(0, 4)
+            )}
+          </span>
         </p>
       </div>
     </article>

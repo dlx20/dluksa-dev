@@ -1,7 +1,14 @@
-import React from 'react'
+import TimeAgo from "@/components/TimeAgo";
+import { getProjects } from "@/lib/github";
 
-export default function page() {
+export default async function page() {
+  const project = (await getProjects())
+
   return (
-    <div>page</div>
-  )
+    <div>
+      {
+      
+      }
+    </div>
+  );
 }
