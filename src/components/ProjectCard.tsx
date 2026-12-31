@@ -76,8 +76,17 @@ export default function ProjectCard({
           {/* commit SHA, message and time */}
           <div className="">
             <span className="flex items-center">
-              <span className="text-accent w-16">{project.commit?.sha}</span>
-              <span className="flex-1 truncate pr-2">{project.commit?.message}</span>
+              <a
+                href={commit?.url}
+                target="_blank"
+                rel="noreferrer"
+                className="relative z-10 hover:underline text-accent w-16"
+              >
+                {project.commit?.sha}
+              </a>
+              <span className="flex-1 truncate pr-2">
+                {project.commit?.message}
+              </span>
               <span className="">
                 {project.url ? <TimeAgo commitTime={project.pushedAt} /> : ""}
               </span>

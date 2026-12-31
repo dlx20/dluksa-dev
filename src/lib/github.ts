@@ -60,6 +60,7 @@ export type LatestCommit = {
   deletions: number;
   files: number;
   branch: string;
+  url: string;
 };
 
 // put all to project object
@@ -165,6 +166,7 @@ export type githubCommit = {
   commit: { message: string; author: { date: string } | null };
   stats?: { additions: number; deletions: number };
   files?: unknown[];
+  html_url: string;
 };
 
 export const fetchLatestCommit = cache(
@@ -183,6 +185,7 @@ export const fetchLatestCommit = cache(
         deletions: commit.stats?.deletions ?? 0,
         files: commit.files?.length ?? 0,
         branch,
+        url: commit.html_url
       };
     } catch (error) {
       console.error(
