@@ -75,7 +75,7 @@ export default function Header() {
       className="site-header sticky top-0 z-50"
     >
       {/* the bar is full width, its content lines up with the page */}
-      <div className="wrap relative flex h-(--header-h) items-center gap-3 max-sm:px-[clamp(0.5rem,4.5vw,1.125rem)]">
+      <div className="wrap relative flex h-(--header-h) items-center gap-3">
         <Link
           href="/"
           aria-label="Home"
@@ -139,7 +139,7 @@ export default function Header() {
           label="Menu"
           className="md:hidden"
         >
-          <nav aria-label="Mobile" className="wrap flex flex-col py-2 max-sm:px-[clamp(0.5rem,4.5vw,1.125rem)]">
+          <nav aria-label="Mobile" className="wrap flex flex-col py-2">
             {links}
           </nav>
         </SlidingPanel>
