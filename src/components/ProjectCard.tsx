@@ -10,7 +10,6 @@ type ProjectCardProps = {
   className?: string;
   headingLevel?: "h2" | "h3";
   wide?: boolean;
-  commit: LatestCommit | null;
 };
 
 export const projectTags = ({ topics, language }: ProjectSummary) =>
@@ -21,13 +20,13 @@ export default function ProjectCard({
   className,
   headingLevel: Heading = "h3",
   wide,
-  commit,
 }: ProjectCardProps) {
   const summary = (project.summary || project.description || "").replace(
     /[*_`]/g,
     "",
   );
   const tags = projectTags(project).slice(0, 3);
+  const commit = project.commit;
 
   return (
     <article
@@ -71,25 +70,34 @@ export default function ProjectCard({
               </li>
             ))}
           </ul>
-          <span className="shrink-0 py-1">
-            {project.url ? (
-              <TimeAgo commitTime={project.pushedAt} />
-            ) : (
-              project.pushedAt.slice(0, 3)
-            )}
-          </span>
         </div>
 
-        <div className="flex items-center justify-between border-t border-fg-muted/20">
-            
-          {/* additions and deletions */}
-          <span className="flex items-center text-smui">
-            <span className="text-success">+{commit?.additions}</span>/
-            <span className="text-danger">-{commit?.deletions}</span>
-          </span>
-          <p className="truncate text-smui px-2">{commit?.message}</p>
-          {/* commit SHA */}
-          <span className="text-smui">{commit?.sha}</span>
+        <div className="flex flex-col text-smui border-t border-fg-muted/20 pt-2">
+          {/* commit SHA, message and time */}
+          <div className="">
+            <span className="flex items-center">
+              <span className="text-accent w-16">{project.commit?.sha}</span>
+              <span className="flex-1 truncate pr-2">{project.commit?.message}</span>
+              <span className="">
+                {project.url ? <TimeAgo commitTime={project.pushedAt} /> : ""}
+              </span>
+            </span>
+          </div>
+          {/* commit additions, deletions, files chaged and branch */}
+          <div>
+            <span className="flex items-center justify-between">
+              <span className="flex">
+                <span className="w-16">
+                  <span className="text-success">+{commit?.additions} </span>
+                  <span className="text-danger">-{commit?.deletions}</span>
+                </span>
+                <span className="">
+                  {commit?.files} {commit?.files === 1 ? "file" : "files"}{" "}
+                </span>
+              </span>
+              <span>on {project.commit?.branch}</span>
+            </span>
+          </div>
         </div>
       </div>
     </article>

@@ -56,7 +56,7 @@ export default async function Home() {
         >
           <div className="tiles md:grid-cols-2">
             {otherProjects.map((project) => (
-              <ProjectCard key={project.slug} project={project} commit={project.commit} />
+              <ProjectCard key={project.slug} project={project}  />
             ))}
           </div>
           {otherProjects.length === 0 && (

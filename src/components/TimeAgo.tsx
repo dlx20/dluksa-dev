@@ -29,7 +29,7 @@ export default function TimeAgo({ commitTime }: { commitTime: string }) {
   const timeAgoText = useSyncExternalStore(
     subscribe,
     () => timeAgo(commitTime),
-    () => commitTime.slice(0, 10),
+    () => commitTime.slice(0, 10 ),
   );
   return <time dateTime={commitTime}>{timeAgoText}</time>;
 }
