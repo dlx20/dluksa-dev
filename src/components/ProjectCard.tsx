@@ -4,6 +4,7 @@ import clsx from "clsx";
 import type { ProjectSummary } from "@/lib/github";
 import TimeAgo from "./TimeAgo";
 import { FiFolder } from "react-icons/fi";
+import TechBadge from "./TechBadge";
 
 type ProjectCardProps = {
   project: ProjectSummary;
@@ -31,86 +32,86 @@ export default function ProjectCard({
   return (
     <article
       className={clsx(
-        "tile group relative flex h-full flex-col",
-        wide && "md:col-span-2 md:flex-row",
+        "tile group flex h-full flex-col",
+        wide && "md:col-span-2",
         className,
       )}
     >
-      {/* <ProjectArt></ProjectArt> */}
-      <div className="flex flex-1 flex-col gap-3 p-5 sm:p-6">
+      <div
+        className={clsx(
+          "flex flex-1 flex-col gap-3 p-5 sm:p-6",
+          wide && "sm:p-8",
+        )}
+      >
+        {wide && <p className="text-smui text-accent">Featured</p>}
         <div className="flex items-center justify-between gap-3">
-          <Heading className="min-w-0 truncate font-display text-xl leading-tight">
+          <Heading
+            className={clsx(
+              "min-w-0 font-display leading-tight transition-colors group-hover:text-accent",
+              wide ? "text-xl sm:text-2xl" : "text-xl",
+            )}
+          >
             <Link
               href={`/projects/${project.slug}`}
               transitionTypes={["nav-forward"]}
-              className="after:absolute after:inset-0"
+              className="flex items-center gap-2.5 after:absolute after:inset-0"
             >
-              <span className="flex gap-2 items-center hover:text-accent">
-                <FiFolder />
-                {project.name}
-              </span>
+              <FiFolder
+                size={18}
+                aria-hidden
+                className="shrink-0 text-accent"
+              />
+              <span className="truncate">{project.name}</span>
             </Link>
           </Heading>
           {project.stars > 0 && (
             <span className="flex items-center gap-1 text-smui text-fg-muted">
               <FiStar size={12} aria-hidden />
               {project.stars}
-              <span className="sr-only">GitHub stars</span>
+              <span className="sr-only"> GitHub stars</span>
             </span>
           )}
         </div>
-        <p className="line-clamp-3 text-ui leading-relaxed text-fg-muted">
-          {summary}
+        <p className="line-clamp-3 max-w-2xl text-ui leading-relaxed text-fg-muted">
+          {summary || "No description yet."}
         </p>
-        <div className="mt-auto flex items-end justify-between gap-3 pt-2 text-xs text-fg-muted">
-          <ul className="flex min-w-0 flex-wrap gap-1.5">
-            {tags.map((tag) => (
-              <li key={tag} className="plate px-2 py-1 whitespace-nowrap ">
-                {tag}
-              </li>
-            ))}
-          </ul>
-        </div>
-        {commit && (
-          <div className="flex flex-col text-smui border-t border-fg-muted/20 pt-2">
-            {/* commit SHA, message and time */}
-            <div className="">
-              <span className="flex items-center">
-                <a
-                  href={commit?.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="relative z-10 hover:underline text-accent"
-                >
-                  {project.commit?.sha}
-                </a>
-                <span className="flex-1 truncate px-2">
-                  {project.commit?.message}
-                </span>
-                <span className="">
-                  {project.url ? <TimeAgo commitTime={project.pushedAt} /> : ""}
-                </span>
-              </span>
-            </div>
-            {/* commit additions, deletions, files chaged and branch */}
-            <div>
-              <span className="flex items-center justify-between">
-                <span className="flex">
-                  <span className="">
-                    <span className="text-success">+{commit?.additions} </span>
-                    <span className="text-danger">-{commit?.deletions}</span>
-                  </span>
-                  <span className="px-4">
-                    {commit?.files}{" "}
-                    {commit?.files === 1 ? "file" : "files"}{" "}
-                  </span>
-                </span>
-                <span>on {project.commit?.branch}</span>
-              </span>
-            </div>
-          </div>
-        )}
+        <ul className="mt-auto flex flex-wrap gap-1.5 pt-2">
+          {tags.map((tag) => (
+            <li key={tag} className="flex">
+              <TechBadge name={tag} />
+            </li>
+          ))}
+        </ul>
       </div>
+
+      {commit && (
+        <div className="flex flex-col gap-1 border-t border-fg-muted/20 bg-surface-elevated px-5 py-3 text-smui text-fg-muted sm:px-6">
+          <div className="flex items-center gap-3">
+            <a
+              href={commit.url}
+              target="_blank"
+              rel="noreferrer"
+              className="relative z-10 text-accent hover:underline"
+            >
+              {commit.sha}
+            </a>
+            <span className="min-w-0 flex-1 truncate text-fg-base">
+              {commit.message}
+            </span>
+            <span className="shrink-0">
+              <TimeAgo commitTime={commit.date || project.pushedAt} />
+            </span>
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="text-success">+{commit.additions}</span>
+            <span className="text-danger">-{commit.deletions}</span>
+            <span>
+              {commit.files} {commit.files === 1 ? "file" : "files"}
+            </span>
+            <span className="ml-auto truncate">{commit.branch}</span>
+          </div>
+        </div>
+      )}
     </article>
   );
 }

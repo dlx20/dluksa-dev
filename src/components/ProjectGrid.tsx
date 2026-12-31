@@ -4,6 +4,7 @@ import type { View } from "@/lib/projectFilters";
 import { FEATURED } from "@/content/projects";
 import ProjectCard, { projectTags } from "./ProjectCard";
 import TimeAgo from "./TimeAgo";
+import TechBadge from "./TechBadge";
 
 type ProjecGridProps = {
   projects: ProjectSummary[];
@@ -95,14 +96,15 @@ export default function ProjectGrid({
                       "",
                     )}
                   </span>
-                  <span className="flex gap-1.5">
+                  <span className="flex text-smui gap-1.5">
                     {projectTags(project)
                       .slice(0, 2)
                       .map((tag) => (
-                        <span key={tag}>{tag}</span>
+                        <TechBadge key={tag} name={tag} />
                       ))}
                   </span>
-                  <TimeAgo commitTime={project.pushedAt} />
+
+                  <TimeAgo commitTime={project.pushedAt} className="text-smui text-fg-muted md:text-right" />
                 </Link>
               </li>
             ))}

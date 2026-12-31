@@ -2,9 +2,14 @@
 
 import { useSyncExternalStore } from "react";
 
+type Props = {
+  commitTime: string;
+  className?: string;
+}
+
 
 const units = ["years", "months", "days", "hours", "minutes"] as const;
-const formatter = new Intl.RelativeTimeFormat("en");
+const formatter = new Intl.RelativeTimeFormat("en", {style: "narrow"});
 
 // get time difference
 const timeAgo = (commitTime: string) => {
@@ -24,11 +29,11 @@ const subscribe = (update: () => void) => {
   return () => clearInterval(timer);
 };
 
-export default function TimeAgo({ commitTime }: { commitTime: string }) {
+export default function TimeAgo({ commitTime, className }: Props) {
   const timeAgoText = useSyncExternalStore(
     subscribe,
     () => timeAgo(commitTime),
     () => commitTime.slice(0, 10 ),
   );
-  return <time dateTime={commitTime}>{timeAgoText}</time>;
+  return <time dateTime={commitTime} title={commitTime} className={className}>{timeAgoText}</time>;
 }
