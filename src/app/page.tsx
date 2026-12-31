@@ -9,12 +9,14 @@ import { FEATURED } from "@/content/projects";
 import { getActivity } from "@/lib/activity";
 import { EMAIL } from "@/lib/constants";
 import { getProjects } from "@/lib/github";
+import { getToday } from "@/lib/today";
 import Link from "next/link";
 import { FiArrowRight } from "react-icons/fi";
 
 export default async function Home() {
-  const [activity, projects] = await Promise.all([
+  const [activity, today, projects] = await Promise.all([
     getActivity(),
+    getToday(),
     getProjects().catch((error) => {
       console.error("Failed to load projects:", error);
       return [];
@@ -74,10 +76,15 @@ export default async function Home() {
         {/* Github stats section */}
         <PageSection
           title="Github records"
-          text="One hexagon is one day. The numbers fetched live from git"
+          text={
+            <>
+              <span className="max-sm:hidden">One hexagon is one day. </span>
+              The numbers fetched live from git
+            </>
+          }
         >
           {activity ? (
-            <GithubActivity activity={activity} />
+            <GithubActivity activity={activity} today={today} />
           ) : (
             <p className="tile p-6 text-fg-muted">
               GitHub isn&apos;t answering right now. Try again later...
