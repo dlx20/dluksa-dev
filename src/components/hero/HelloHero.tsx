@@ -13,7 +13,7 @@ export default function HelloHero() {
   return (
     <div data-hero className="hero hello">
       <HexField />
-      <div className="wrap">
+      <div className="wrap max-sm:px-[clamp(1rem,9vw,2.25rem)]">
         <div className="name-box hello-box">
           <h1 className="hello-title">
             <span className="hello-hey">Hey! I&apos;m </span>
