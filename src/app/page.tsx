@@ -3,6 +3,7 @@ import HexHero from "@/components/hero/HexHero";
 import PageSection from "@/components/PageSection";
 import PageTransition from "@/components/PageTransition";
 import ProjectCard from "@/components/ProjectCard";
+import SocialTiles from "@/components/SocialTiles";
 import { FEATURED } from "@/content/projects";
 import { getActivity } from "@/lib/activity";
 import { getProjects } from "@/lib/github";
@@ -78,6 +79,11 @@ export default async function Home() {
               GitHub ins&apos;t answering right now. Try again later...
             </p>
           )}
+        </PageSection>
+
+          {/* Get in touch */}
+        <PageSection title="Get in touch">
+          <SocialTiles />
         </PageSection>
       </main>
     </PageTransition>
