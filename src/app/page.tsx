@@ -1,3 +1,4 @@
+import CopyEmail from "@/components/CopyEmail";
 import GithubActivity from "@/components/GithubActivity";
 import HexHero from "@/components/hero/HexHero";
 import PageSection from "@/components/PageSection";
@@ -106,6 +107,7 @@ export default async function Home() {
                   Contact Me
                   <FiArrowRight aria-hidden />
                 </Link>
+                <CopyEmail email={EMAIL}/>
               </div>
             </div>
             <SocialTiles />
