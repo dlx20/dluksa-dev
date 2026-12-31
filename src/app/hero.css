@@ -98,6 +98,170 @@
   }
 }
 
+/* hello hero: text on the left */
+@layer components {
+  .hero.hello {
+    place-items: center stretch;
+    padding-inline: 0;
+  }
+  .hello-box {
+    display: block;
+    max-width: 52rem;
+    text-align: left;
+  }
+  .hello-title {
+    font-family: var(--font-mono);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+  .hello-name {
+    cursor: help;
+    white-space: nowrap;
+  }
+  /* The dashed letter says that there is something to find */
+  .hello-letter {
+    text-decoration: underline dashed color-mix(in srgb, var(--color-accent) 45%, transparent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+  .hello-handle {
+    display: inline-block;
+    max-width: 0;
+    overflow: hidden;
+    color: var(--field-second);
+    opacity: 0;
+    vertical-align: bottom;
+    transition: max-width 0.4s ease-out, opacity 0.3s ease-out;
+  }
+  .hello-name[data-open] .hello-handle {
+    max-width: 7ch;
+    opacity: 1;
+  }
+  /* What the handle means, in the color it has in the title */
+  .hello-ddev {
+    margin-top: 0.75rem;
+    color: var(--color-fg-muted);
+    font-size: var(--text-ui);
+  }
+  .hello-ddev b {
+    color: var(--field-second);
+    font-weight: 700;
+  }
+  .hello-text {
+    max-width: 42rem;
+    margin-top: 1.5rem;
+    color: var(--color-fg-muted);
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+  .hello-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.875rem;
+    margin-top: 1.75rem;
+  }
+  .hello-text a {
+    color: var(--color-accent);
+    text-decoration: underline color-mix(in srgb, var(--color-accent) 35%, transparent);
+    text-underline-offset: 4px;
+  }
+  .hello-text a:hover {
+    text-decoration-color: currentColor;
+  }
+  .hello-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 1.25rem;
+  }
+  .hello-links > li {
+    display: flex;
+    align-items: center;
+  }
+  .hello-links > li:not(:last-child)::after {
+    content: "";
+    width: 1px;
+    height: 0.875rem;
+    margin-inline: 0.875rem;
+    background: color-mix(in srgb, var(--color-fg-muted) 40%, transparent);
+  }
+  .hello-link {
+    display: inline-flex;
+    min-height: 2.5rem;
+    cursor: pointer;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-fg-base);
+    font-size: var(--text-ui);
+    white-space: nowrap;
+  }
+  .hello-link:hover {
+    color: var(--color-accent);
+  }
+  @media (max-width: 39.99rem) {
+    /* both buttons on one row, equally wide */
+    .hello-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .hello-actions > a {
+      padding-inline: 0.5rem;
+    }
+    .hello-actions svg {
+      display: none;
+    }
+    /* the links take two rows here */
+    .hello-links > li:nth-child(2)::after {
+      display: none;
+    }
+    /* starts at the top and is only as tall as its text */
+    .hero.hello {
+      min-height: 0;
+      place-items: start stretch;
+      padding-block: calc(var(--header-h) + 4rem) 4rem;
+    }
+    .hello-title {
+      font-size: 1.875rem;
+      line-height: 1.2;
+    }
+    .hello-text {
+      margin-top: 1.25rem;
+      font-size: 1.125rem;
+      line-height: 1.625;
+    }
+    .hello-link {
+      min-height: 2rem;
+    }
+    /* nothing to hover on a phone */
+    .hello-handle {
+      display: none;
+    }
+    .hello-letter {
+      text-decoration: none;
+    }
+  }
+  @media (min-width: 40rem) {
+    .hello-title {
+      font-size: 1.875rem;
+    }
+    .hello-text {
+      font-size: 1.0625rem;
+    }
+  }
+  @media (min-width: 48rem) {
+    .hello-title {
+      font-size: 2.5rem;
+    }
+  }
+  @media (min-width: 64rem) {
+    .hello-title {
+      font-size: 3rem;
+    }
+  }
+}
+
 /* header  */
 @layer components {
   .site-header {

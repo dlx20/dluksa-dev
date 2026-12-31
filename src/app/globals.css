@@ -12,7 +12,7 @@
 
   :root {
     /* One header height, shared by the header and the hero */
-    --header-h: 3.25rem;
+    --header-h: 3.5rem;
     /* Contribution squares for GitHub graph, from an empty day to a busy one */
     --heat-0: color-mix(in srgb, var(--color-fg-muted) 14%, var(--color-surface-base));
     --heat-1: color-mix(in srgb, var(--color-accent) 34%, var(--color-surface-base));
@@ -334,26 +334,30 @@
 
 /* The page column, the same on every page */
 @utility wrap {
-  @apply mx-auto w-full max-w-[75rem] px-4 sm:px-6;
+  @apply mx-auto w-full max-w-[75rem] px-[clamp(1rem,9vw,2.25rem)] sm:px-6;
 }
 
 @utility prose-theme {
-  --tw-prose-body: var(--color-fg-base);
-  --tw-prose-headings: var(--color-fg-base);
-  --tw-prose-lead: var(--color-fg-muted);
-  --tw-prose-links: var(--color-accent);
-  --tw-prose-bold: var(--color-fg-base);
-  --tw-prose-counters: var(--color-fg-muted);
-  --tw-prose-bullets: var(--color-fg-muted);
-  --tw-prose-hr: hsl(var(--border) / 0.4);
-  --tw-prose-quotes: var(--color-fg-muted);
-  --tw-prose-quote-borders: var(--color-accent);
-  --tw-prose-captions: var(--color-fg-muted);
-  --tw-prose-code: var(--color-accent);
-  --tw-prose-pre-code: var(--color-fg-base);
-  --tw-prose-pre-bg: var(--color-surface-elevated);
-  --tw-prose-th-borders: hsl(var(--border) / 0.6);
-  --tw-prose-td-borders: hsl(var(--border) / 0.4);
+  /* Paragraphs too: the compiled CSS sets the plugin's dark defaults on them */
+  &,
+  & p {
+    --tw-prose-body: var(--color-fg-base);
+    --tw-prose-headings: var(--color-fg-base);
+    --tw-prose-lead: var(--color-fg-muted);
+    --tw-prose-links: var(--color-accent);
+    --tw-prose-bold: var(--color-fg-base);
+    --tw-prose-counters: var(--color-fg-muted);
+    --tw-prose-bullets: var(--color-fg-muted);
+    --tw-prose-hr: hsl(var(--border) / 0.4);
+    --tw-prose-quotes: var(--color-fg-muted);
+    --tw-prose-quote-borders: var(--color-accent);
+    --tw-prose-captions: var(--color-fg-muted);
+    --tw-prose-code: var(--color-accent);
+    --tw-prose-pre-code: var(--color-fg-base);
+    --tw-prose-pre-bg: var(--color-surface-elevated);
+    --tw-prose-th-borders: hsl(var(--border) / 0.6);
+    --tw-prose-td-borders: hsl(var(--border) / 0.4);
+  }
 }
 
 
@@ -470,7 +474,8 @@
       pointer-events: none;
    }
 
-  .tile:is(:hover, :focus-within) {
+  /* tile-static: for blocks that are only text, no highlight */
+  .tile:not(.tile-static):is(:hover, :focus-within) {
     --edge: var(--color-accent);
   }
 
@@ -550,11 +555,6 @@
    Media queries and animations
    =========================================================================== */
 
-@media (min-width: 48rem) {
-  :root {
-    --header-h: 2.5rem;
-  }
-}
 
 .site-header {
   view-transition-name: site-header;

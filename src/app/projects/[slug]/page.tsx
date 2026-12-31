@@ -60,7 +60,7 @@ export default async function ProjectPage({ params }: Props) {
           / <span className="text-fg-base">{project.name}</span>
         </nav>
 
-        <header className="tile flex flex-col gap-4 p-5 sm:p-8">
+        <header className="tile tile-static flex flex-col gap-4 p-5 sm:p-8">
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="min-w-0 text-4xl leading-none sm:text-6xl">
               {project.name}
@@ -152,7 +152,7 @@ export default async function ProjectPage({ params }: Props) {
           )}
         </section>
 
-        <article className="tile flex min-w-0 flex-col gap-6 p-5 sm:p-8">
+        <article className="tile tile-static flex min-w-0 flex-col gap-6 p-5 sm:p-8">
           {project.readme ? (
             <Prose>{project.readme}</Prose>
           ) : (

@@ -69,7 +69,10 @@ function sample(map: Float32Array, x: number, y: number) {
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
 
 function weigh(x: number, y: number, width: number, height: number, text: Box) {
-  const [dx, dy] = [(x / width) * 2 - 1, (y / height) * 2 - 1];
+  // measured from the middle of the text, so the open side fills up
+  const middle = (text.left + text.right) / 2;
+  const dx = (x - middle) / Math.max(middle, width / 2);
+  const dy = (y / height) * 2 - 1;
   const edge = clamp((Math.sqrt(dx * dx + dy * dy * 0.82) - 0.42) / 0.85) ** 2;
   const away = Math.max(
     text.left - x,

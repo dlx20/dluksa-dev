@@ -1,6 +1,6 @@
 import CopyEmail from "@/components/CopyEmail";
 import GithubActivity from "@/components/GithubActivity";
-import HexHero from "@/components/hero/HexHero";
+import HelloHero from "@/components/hero/HelloHero";
 import PageSection from "@/components/PageSection";
 import PageTransition from "@/components/PageTransition";
 import ProjectCard from "@/components/ProjectCard";
@@ -28,7 +28,7 @@ export default async function Home() {
   return (
     <PageTransition>
       <main className="flex w-full flex-1 flex-col">
-        <HexHero />
+        <HelloHero />
 
         {/* Featured section */}
         <PageSection title="Featured project">
