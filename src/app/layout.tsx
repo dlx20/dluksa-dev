@@ -5,7 +5,7 @@ import ThemeProvider from "@/components/ThemeProvider";
 import type { ThemeProviderProps } from "next-themes";
 import { DEFAULT_THEME, THEME_IDS } from "@/lib/themes";
 import Header from "@/components/Header";
-import Footer from "@/components/footer";
+import Footer from "@/components/Footer";
 
 // Theme props
 const THEME_PROPS = {

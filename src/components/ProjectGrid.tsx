@@ -4,7 +4,6 @@ import type { View } from "@/lib/projectFilters";
 import { FEATURED } from "@/content/projects";
 import ProjectCard, { projectTags } from "./ProjectCard";
 import TimeAgo from "./TimeAgo";
-import { profileEnd } from "console";
 
 type ProjecGridProps = {
   projects: ProjectSummary[];
@@ -100,7 +99,7 @@ export default function ProjectGrid({
                     {projectTags(project)
                       .slice(0, 2)
                       .map((tag) => (
-                        <span>{tag}</span>
+                        <span key={tag}>{tag}</span>
                       ))}
                   </span>
                   <TimeAgo commitTime={project.pushedAt} />

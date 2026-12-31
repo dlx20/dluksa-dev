@@ -7,7 +7,7 @@ import {
   type ProjectParams,
   type View,
 } from "@/lib/projectFilters";
-import { VIEW } from "@/lib/spacecraft";
+
 
 const VIEWS: { id: View; label: string; Icon: typeof CiGrid41 }[] = [
   { id: "grid", label: "Grid view", Icon: CiGrid41 },
@@ -27,7 +27,7 @@ export default function ProjectControls({ params, languages }: Props) {
   ];
 
   return (
-    <div className="flex flex-wrap items-center gap-4">
+    <div className="flex justify-between w-full items-center gap-4">
       <div
         role="group"
         aria-label="Filter by language"

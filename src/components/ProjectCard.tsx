@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { FiStar } from "react-icons/fi";
 import clsx from "clsx";
-import type { LatestCommit, ProjectSummary } from "@/lib/github";
+import type { ProjectSummary } from "@/lib/github";
 import TimeAgo from "./TimeAgo";
 import { FiFolder } from "react-icons/fi";
 

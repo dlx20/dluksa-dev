@@ -10,7 +10,7 @@ const columns = [
     links: [
       ...SocialLinks.filter(({ url }) => url.startsWith("http")),
       { title: "Email", url: `mailto:${EMAIL}` },
-      { title: "RSS", url: "rss.xml" },
+      { title: "RSS", url: "/rss.xml" },
       { title: "Source code", url: "https://github.com/dlx20/dluksa.dev" },
     ],
   },
@@ -31,7 +31,7 @@ export default function Footer() {
         <div className="col-span-2 flex flex-col items-start gap-5 md:col-span-1">
           <Wordmark className="h-7 w-30" />
           <p className="text-ui leading-relaxed text-fg-muted">
-            Dovydas Luska
+            Dovydas Luksa
             <br />
             Full-stack developer, London
           </p>

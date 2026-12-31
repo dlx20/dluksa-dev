@@ -3,7 +3,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import clsx from "clsx";
 import { FiCheck, FiCopy } from "react-icons/fi";
-import { email } from "zod";
+
 
 type Props = {
   email: string;

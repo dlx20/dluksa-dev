@@ -66,7 +66,7 @@ export default async function Home() {
           </div>
           {otherProjects.length === 0 && (
             <p className="tile p-6 text-fg-muted">
-              GitHub ins&apos;t answering right now. Try again later...
+              GitHub isn&apos;t answering right now. Try again later...
             </p>
           )}
         </PageSection>
@@ -80,7 +80,7 @@ export default async function Home() {
             <GithubActivity activity={activity} />
           ) : (
             <p className="tile p-6 text-fg-muted">
-              GitHub ins&apos;t answering right now. Try again later...
+              GitHub isn&apos;t answering right now. Try again later...
             </p>
           )}
         </PageSection>
@@ -89,8 +89,8 @@ export default async function Home() {
         <PageSection title="Get in touch">
           <div className="tiles lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
             <div className="tile flex flex-col items-start gap-5 p-5 sm:p-8">
-              <p className="mx-w-lg text-lg leading-relaxed">
-                I&apos;m looking for a full-stack roles in London
+              <p className="max-w-lg text-lg leading-relaxed">
+                I&apos;m looking for full-stack roles in London
               </p>
               <a
                 href={`mailto:${EMAIL}`}

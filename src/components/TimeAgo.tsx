@@ -1,16 +1,15 @@
 "use client";
 
-import React, { useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
 
-type Props = {
-  commitTime: string;
-};
 
 const units = ["years", "months", "days", "hours", "minutes"] as const;
 const formatter = new Intl.RelativeTimeFormat("en");
 
 // get time difference
 const timeAgo = (commitTime: string) => {
+  // for old browser which do not support Temporal api, returns commit date
+  if (typeof Temporal === "undefined") return commitTime.slice(0,10)
   const now = Temporal.Now.zonedDateTimeISO("UTC");
   const pushed = Temporal.Instant.from(commitTime).toZonedDateTimeISO("UTC");
   const diff = now.until(pushed, { largestUnit: "year" });
