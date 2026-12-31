@@ -6,7 +6,10 @@ import ProjectCard from "@/components/ProjectCard";
 import SocialTiles from "@/components/SocialTiles";
 import { FEATURED } from "@/content/projects";
 import { getActivity } from "@/lib/activity";
+import { EMAIL } from "@/lib/constants";
 import { getProjects } from "@/lib/github";
+import Link from "next/link";
+import { FiArrowRight } from "react-icons/fi";
 
 export default async function Home() {
   const [activity, projects] = await Promise.all([
@@ -57,7 +60,7 @@ export default async function Home() {
         >
           <div className="tiles md:grid-cols-2">
             {otherProjects.map((project) => (
-              <ProjectCard key={project.slug} project={project}  />
+              <ProjectCard key={project.slug} project={project} />
             ))}
           </div>
           {otherProjects.length === 0 && (
@@ -81,9 +84,32 @@ export default async function Home() {
           )}
         </PageSection>
 
-          {/* Get in touch */}
+        {/* Get in touch */}
         <PageSection title="Get in touch">
-          <SocialTiles />
+          <div className="tiles lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+            <div className="tile flex flex-col items-start gap-5 p-5 sm:p-8">
+              <p className="mx-w-lg text-lg leading-relaxed">
+                I&apos;m looking for a full-stack roles in London
+              </p>
+              <a
+                href={`mailto:${EMAIL}`}
+                className="font-display text-xl leading-tight text-accent underline-offset-4 hover:underline sm:text-3xl"
+              >
+                {EMAIL}
+              </a>
+              <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2">
+                <Link
+                  href="/contact"
+                  transitionTypes={["nav-forward"]}
+                  className="btn-solid"
+                >
+                  Contact Me
+                  <FiArrowRight aria-hidden />
+                </Link>
+              </div>
+            </div>
+            <SocialTiles />
+          </div>
         </PageSection>
       </main>
     </PageTransition>
