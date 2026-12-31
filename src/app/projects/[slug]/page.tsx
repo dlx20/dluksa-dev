@@ -48,7 +48,7 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <PageTransition>
 
-      <main className="wrap flex flex-1 flex-col gap-6 py-8 lg:py-12">
+      <main className="wrap flex flex-1 flex-col gap-3 py-4 max-sm:px-3 sm:gap-6 sm:py-8 lg:py-12">
         <nav aria-label="Breadcrumb" className="text-ui text-fg-muted">
           <Link
             href="/projects"
@@ -60,7 +60,7 @@ export default async function ProjectPage({ params }: Props) {
           / <span className="text-fg-base">{project.name}</span>
         </nav>
 
-        <header className="tile tile-static flex flex-col gap-4 p-5 sm:p-8">
+        <header className="tile tile-static flex flex-col gap-4 p-4 sm:p-8">
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="min-w-0 text-4xl leading-none sm:text-6xl">
               {project.name}
@@ -89,14 +89,14 @@ export default async function ProjectPage({ params }: Props) {
 
         <section
           aria-label="Project details"
-          className="flex flex-wrap gap-4.5 text-ui empty:hidden"
+          className="flex flex-wrap gap-3 text-ui empty:hidden sm:gap-4.5"
         >
           {commit && (
             <a
               href={commit.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="tile group flex flex-1 basis-72 flex-col gap-2.5 p-5"
+              className="tile group flex flex-1 basis-72 flex-col gap-2.5 p-4 sm:p-5"
             >
               <span className="flex items-center justify-between text-smui text-fg-muted">
                 Latest commit
@@ -124,14 +124,14 @@ export default async function ProjectPage({ params }: Props) {
           )}
 
           {links.length > 0 && (
-            <ul className="tiles flex-1 basis-72">
+            <ul className="tiles flex-1 basis-72 max-sm:gap-3">
               {links.map(({ href, label, icon: Icon }) => (
                 <li key={label} className="tile">
                   <a
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex h-full min-h-24 items-center gap-4 px-5 sm:px-7"
+                    className="group flex h-full min-h-18 items-center gap-4 px-4 sm:min-h-24 sm:px-7"
                   >
                     <Icon size={24} aria-hidden className="shrink-0 text-accent" />
                     <span className="min-w-0">
@@ -152,7 +152,7 @@ export default async function ProjectPage({ params }: Props) {
           )}
         </section>
 
-        <article className="tile tile-static flex min-w-0 flex-col gap-6 p-5 sm:p-8">
+        <article className="tile tile-static flex min-w-0 flex-col gap-6 p-4 sm:p-8">
           {project.readme ? (
             <Prose>{project.readme}</Prose>
           ) : (

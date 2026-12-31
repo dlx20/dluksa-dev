@@ -216,9 +216,8 @@
     .hello-links > li:nth-child(2)::after {
       display: none;
     }
-    /* starts at the top and is only as tall as its text */
+    /* the text starts at the top, hexagons fill the rest of the screen */
     .hero.hello {
-      min-height: 0;
       place-items: start stretch;
       padding-block: calc(var(--header-h) + 4rem) 4rem;
     }

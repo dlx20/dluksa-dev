@@ -13,6 +13,8 @@ import SlidingPanel from "./SlidingPanel";
 import ThemeSwitcher from "./ThemeSwitcher";
 import { useGround } from "@/lib/ground";
 
+type Panel = "nav" | "settings" | null;
+
 // 32px to look at, 44px to tap
 const iconButton =
   "relative grid size-8 cursor-pointer place-items-center text-fg-muted before:absolute before:-inset-1.5 hover:text-accent";
@@ -21,17 +23,18 @@ export default function Header() {
   // states nd hooks
   const pathname = usePathname();
   const header = useRef<HTMLElement>(null);
-  const [open, setOpen] = useState(false);
+  const [openPanel, setOpenPanel] = useState<Panel>(null);
   useGround(header, pathname)
-  const toggle = () => setOpen((current) => !current);
+  const toggle = (panel: Panel) =>
+    setOpenPanel((current) => (current === panel ? null : panel));
 
   //   closee panel then clicking outside of it or press ESC
   useEffect(() => {
-    if (!open) return;
+    if (!openPanel) return;
     const onKey = (event: KeyboardEvent) =>
-      event.key === "Escape" && setOpen(false);
+      event.key === "Escape" && setOpenPanel(null);
     const onPointer = (event: PointerEvent) =>
-      !header.current?.contains(event.target as Node) && setOpen(false);
+      !header.current?.contains(event.target as Node) && setOpenPanel(null);
 
     window.addEventListener("keydown", onKey);
     window.addEventListener("pointerdown", onPointer);
@@ -40,7 +43,7 @@ export default function Header() {
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("pointerdown", onPointer);
     };
-  }, [open]);
+  }, [openPanel]);
 
   //   generate navigation links
   const links = navLinks.map(({ title, url }) => {
@@ -50,7 +53,7 @@ export default function Header() {
       <Link
         key={url}
         href={url}
-        onClick={() => setOpen(false)}
+        onClick={() => setOpenPanel(null)}
         aria-current={active ? "page" : undefined}
         className={clsx(
           "flex h-11 items-center px-2 text-ui whitespace-nowrap md:h-8 lg:px-3",
@@ -68,11 +71,11 @@ export default function Header() {
     <header
       ref={header}
       data-over={pathname === "/" ? "hero": "page"}
-      data-open={open ? "": undefined}
+      data-open={openPanel ? "": undefined}
       className="site-header sticky top-0 z-50"
     >
       {/* the bar is full width, its content lines up with the page */}
-      <div className="wrap relative flex h-(--header-h) items-center gap-3">
+      <div className="wrap relative flex h-(--header-h) items-center gap-3 max-sm:px-[clamp(0.5rem,4.5vw,1.125rem)]">
         <Link
           href="/"
           aria-label="Home"
@@ -90,9 +93,9 @@ export default function Header() {
           <button
             type="button"
             aria-label="Theme settings"
-            aria-expanded={open}
-            onClick={toggle}
-            className={clsx(iconButton, "max-md:hidden")}
+            aria-expanded={openPanel === "settings"}
+            onClick={() => toggle("settings")}
+            className={iconButton}
           >
             <IoMdColorPalette aria-hidden size={20} />
           </button>
@@ -101,11 +104,11 @@ export default function Header() {
           <button
             type="button"
             aria-label="Menu"
-            aria-expanded={open}
-            onClick={toggle}
+            aria-expanded={openPanel === "nav"}
+            onClick={() => toggle("nav")}
             className={clsx(iconButton, "md:hidden")}
           >
-            {open ? (
+            {openPanel === "nav" ? (
               <FiX aria-hidden size={20} />
             ) : (
               <FiMenu aria-hidden size={20} />
@@ -114,7 +117,7 @@ export default function Header() {
 
           <Link
             href="/contact"
-            onClick={() => setOpen(false)}
+            onClick={() => setOpenPanel(null)}
             aria-current={isActivePath(pathname, "/contact") ? "page" : undefined}
             className="btn-solid hidden h-8 px-4 text-ui md:inline-flex"
           >
@@ -122,22 +125,23 @@ export default function Header() {
           </Link>
         </div>
 
-        {/* phones: a drawer with links and themes, desktop: only themes */}
         <SlidingPanel
-          open={open}
-          id="menu-panel"
-          label="Menu"
-          className="max-md:left-auto max-md:h-svh max-md:w-80 max-md:max-w-[85vw] md:top-(--header-h) md:right-6 md:left-auto md:w-96 md:pt-0"
+          open={openPanel === "settings"}
+          id="settings-panel"
+          label="Themes"
+          className="md:top-(--header-h) md:right-6 md:left-auto md:w-96 md:pt-0"
         >
-          <div className="max-h-[calc(100svh-var(--header-h))] overflow-y-auto overscroll-contain md:max-h-[calc(100svh-var(--header-h)-1.5rem)]">
-            <nav
-              aria-label="Mobile"
-              className="flex flex-col border-b border-fg-muted/20 p-2 md:hidden"
-            >
-              {links}
-            </nav>
-            <ThemeSwitcher className="p-4" />
-          </div>
+          <ThemeSwitcher className="max-h-[calc(100svh-var(--header-h)-1.5rem)] overflow-y-auto overscroll-contain px-[clamp(0.5rem,4.5vw,1.125rem)] py-4 sm:px-6 md:px-4" />
+        </SlidingPanel>
+        <SlidingPanel
+          open={openPanel === "nav"}
+          id="mobile-nav"
+          label="Menu"
+          className="md:hidden"
+        >
+          <nav aria-label="Mobile" className="wrap flex flex-col py-2 max-sm:px-[clamp(0.5rem,4.5vw,1.125rem)]">
+            {links}
+          </nav>
         </SlidingPanel>
       </div>
     </header>
