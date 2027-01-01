@@ -7,7 +7,7 @@ import {
   type ProjectParams,
   type View,
 } from "@/lib/projectFilters";
-
+import LanguageFilter from "./LanguageFilter";
 
 const VIEWS: { id: View; label: string; Icon: typeof CiGrid41 }[] = [
   { id: "grid", label: "Grid view", Icon: CiGrid41 },
@@ -18,46 +18,22 @@ type Props = { params: ProjectParams; languages: string[] };
 
 export default function ProjectControls({ params, languages }: Props) {
   const view = toView(params.view);
-  const chips = [
+  const options = [
     { label: "All", lang: undefined },
-    ...languages.map((name) => ({
-      label: name,
-      lang: name.toLocaleLowerCase(),
-    })),
-  ];
+    ...languages.map((name) => ({ label: name, lang: name.toLowerCase() })),
+  ].map(({ label, lang }) => ({
+    label,
+    href: projectsHref({ ...params, lang }),
+    active: params.lang === lang || (!params.lang && !lang),
+  }));
 
   return (
     <div className="flex justify-between w-full items-center gap-4">
-      <div
-        role="group"
-        aria-label="Filter by language"
-        className="flex flex-wrap gap-3"
-      >
-        {chips.map(({ label, lang }) => {
-          const active = params.lang === lang || (!params.lang && !lang);
-          return (
-            <Link
-              key={label}
-              href={projectsHref({ ...params, lang })}
-              replace
-              scroll={false}
-              aria-current={active ? "true" : undefined}
-              className={clsx(
-                "plate flex h-11 items-center px-3.5",
-                active
-                  ? "bg-accent text-surface-base [--edge:var(--color-accent)]"
-                  : "bg-surface-elevated hover:text-accent hover:[--edge:var(--color-accent)]",
-              )}
-            >
-              {label}
-            </Link>
-          );
-        })}
-      </div>
+      <LanguageFilter options={options} />
       <div
         role="group"
         aria-label="Layout"
-        className="plate flex bg-surface-elevated"
+        className="plate flex shrink-0 bg-surface-elevated"
       >
         {VIEWS.map(({ id, label, Icon }) => (
           <Link
